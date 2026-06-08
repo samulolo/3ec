@@ -1,0 +1,52 @@
+-- ====================================================
+-- Schema SQL para a base de dados da 2EC no Supabase
+-- Execute este SQL no SQL Editor do Supabase
+-- ====================================================
+
+-- Tabela de contactos
+CREATE TABLE IF NOT EXISTS contacts (
+  id          UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  name        TEXT NOT NULL,
+  email       TEXT NOT NULL,
+  phone       TEXT,
+  service     TEXT,
+  message     TEXT NOT NULL,
+  status      TEXT DEFAULT 'novo' CHECK (status IN ('novo', 'em_contacto', 'orcamento_enviado', 'fechado', 'cancelado')),
+  notes       TEXT,
+  created_at  TIMESTAMPTZ DEFAULT NOW(),
+  updated_at  TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Trigger para atualizar updated_at automaticamente
+CREATE OR REPLACE FUNCTION update_updated_at()
+RETURNS TRIGGER AS $$
+BEGIN
+  NEW.updated_at = NOW();
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER contacts_updated_at
+  BEFORE UPDATE ON contacts
+  FOR EACH ROW
+  EXECUTE FUNCTION update_updated_at();
+
+-- Índices para melhor performance
+CREATE INDEX IF NOT EXISTS contacts_status_idx ON contacts(status);
+CREATE INDEX IF NOT EXISTS contacts_created_at_idx ON contacts(created_at DESC);
+CREATE INDEX IF NOT EXISTS contacts_email_idx ON contacts(email);
+
+-- Row Level Security (RLS) - desactivado por defeito para uso com service role key
+ALTER TABLE contacts ENABLE ROW LEVEL SECURITY;
+
+-- Policy para service role (backend API)
+CREATE POLICY "Service role full access" ON contacts
+  FOR ALL
+  USING (auth.role() = 'service_role');
+
+-- Dados de exemplo para testar
+INSERT INTO contacts (name, email, phone, service, message, status) VALUES
+  ('Maria Silva',    'maria.silva@email.com',  '+351 912 345 678', 'Substituição de vidro',              'Tenho um vidro partido na janela da sala. Pode fazer orçamento?', 'novo'),
+  ('João Ferreira',  'joao.f@email.com',       '+351 963 456 789', 'Reparação de estores',               'O estore do quarto está preso, não sobe nem desce.', 'em_contacto'),
+  ('Ana Costa',      'ana.costa@gmail.com',    '+351 935 678 901', 'Manutenção de estruturas em alumínio','Janelas a deixar entrar água nas chuvas. Preciso de uma vistoria.', 'orcamento_enviado'),
+  ('Carlos Nunes',   'cnunes@empresa.pt',      '+351 916 789 012', 'Montagem de estores',                'Quero instalar estores em 3 divisões novas.', 'fechado');
