@@ -1,11 +1,22 @@
----
-
-### Passo 2: Limpar o cache do Git
-Como você já tentou fazer o commit desses arquivos pesados, o Git já os guardou na fila de envio (no histórico do commit). Só salvar o `.gitignore` não resolve o problema dos commits passados. 
-
-Precisamos remover a pasta `node_modules` do histórico local do Git **sem apagar os arquivos do seu computador**:
-
-Rode este comando no seu terminal:
-```bash
-git rm -r --cached node_modules/
+# dependencies
 node_modules/
+
+# next.js
+.next/
+out/
+
+# production
+build/
+
+# environment
+.env
+.env*.local
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# system
+.DS_Store
