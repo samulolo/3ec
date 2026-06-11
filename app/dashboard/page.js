@@ -13,6 +13,7 @@ import {
   Mail,
   MessageSquare,
   Phone,
+  LogOut,
   RefreshCw,
   Search,
   Send,
@@ -252,6 +253,11 @@ export default function Dashboard() {
   const [filterStatus, setFilterStatus] = useState("todos");
   const [refreshing, setRefreshing] = useState(false);
 
+  const handleLogout = async () => {
+    await fetch("/api/auth/logout", { method: "POST" });
+    window.location.href = "/login";
+  };
+
   const fetchContacts = useCallback(async (silent = false) => {
     if (silent) setRefreshing(true);
     else setLoading(true);
@@ -333,15 +339,25 @@ export default function Dashboard() {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => fetchContacts(true)}
-            disabled={refreshing}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50 disabled:opacity-60 sm:w-auto"
-          >
-            <RefreshCw size={15} className={clsx(refreshing && "animate-spin")} />
-            Atualizar
-          </button>
+          <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+            <button
+              type="button"
+              onClick={() => fetchContacts(true)}
+              disabled={refreshing}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50 disabled:opacity-60 sm:w-auto"
+            >
+              <RefreshCw size={15} className={clsx(refreshing && "animate-spin")} />
+              Atualizar
+            </button>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50 sm:w-auto"
+            >
+              <LogOut size={15} />
+              Sair
+            </button>
+          </div>
         </div>
       </header>
 

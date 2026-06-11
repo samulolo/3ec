@@ -14,7 +14,7 @@ export default function About() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Left – text */}
           <div>
-            <span className="inline-block bg-cyan-100 text-cyan-800 text-sm font-semibold px-4 py-1.5 rounded-lg mb-4">
+            <span className="mb-4 inline-block font-heading text-xs font-medium uppercase tracking-[0.18em] text-slate-500">
               Sobre a 2EC
             </span>
             <h2 className="section-title mb-6">
@@ -46,12 +46,12 @@ export default function About() {
             {stats.map(({ icon: Icon, value, label }) => (
               <div
                 key={label}
-                className="bg-white border border-slate-200 rounded-lg p-6 text-center hover:shadow-md transition-shadow"
+                className="rounded-md border border-slate-200 bg-white p-6 text-center"
               >
-                <div className="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                  <Icon size={22} className="text-cyan-700" />
+                <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-md bg-slate-100">
+                  <Icon size={20} className="text-slate-700" />
                 </div>
-                <p className="text-3xl font-black text-slate-950">{value}</p>
+                <p className="font-heading text-3xl font-semibold text-slate-900">{value}</p>
                 <p className="text-sm text-slate-500 mt-1 font-medium">{label}</p>
               </div>
             ))}

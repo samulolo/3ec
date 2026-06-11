@@ -8,70 +8,63 @@ const badges = [
 
 export default function Hero() {
   return (
-    <section className="relative min-h-[92vh] bg-slate-950 overflow-hidden">
+    <section className="relative min-h-[88vh] overflow-hidden bg-slate-950">
       <div
-        className="absolute inset-0 bg-cover bg-center opacity-45"
+        className="absolute inset-0 bg-cover bg-center"
         style={{
           backgroundImage:
-            "linear-gradient(90deg, rgba(15,23,42,0.96) 0%, rgba(15,23,42,0.78) 48%, rgba(15,23,42,0.28) 100%), url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1800&q=80')",
+            "linear-gradient(90deg, rgba(15,23,42,0.88) 0%, rgba(15,23,42,0.72) 46%, rgba(15,23,42,0.36) 100%), url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1800&q=82')",
         }}
       />
-      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-50 to-transparent" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 md:pt-36 md:pb-20">
-        <div className="grid lg:grid-cols-[1.02fr_0.72fr] gap-10 lg:gap-14 items-end">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 text-cyan-100 text-sm font-semibold px-4 py-2 rounded-lg mb-6">
-              <span className="h-2 w-2 rounded-full bg-amber-300" />
-              2EC Alumínio, Vidro e Estores
-            </div>
+      <div className="relative mx-auto flex min-h-[88vh] max-w-7xl items-center px-4 pb-14 pt-28 sm:px-6 lg:px-8">
+        <div className="max-w-3xl">
+          <p className="mb-5 font-heading text-sm font-medium uppercase tracking-[0.18em] text-slate-200">
+            2EC Alumínio, Vidro e Estores
+          </p>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-white leading-tight mb-6">
-              Reparações e montagens em alumínio feitas com rigor.
-            </h1>
+          <h1 className="mb-6 font-heading text-4xl font-semibold leading-tight text-white sm:text-5xl md:text-6xl">
+            Soluções em alumínio, PVC, vidro e estores.
+          </h1>
 
-            <p className="text-lg md:text-xl text-slate-200 leading-relaxed mb-8 max-w-2xl">
-              Manutenção de caixilharias e estruturas em alumínio, substituição de vidro,
-              montagem e reparação de estores para casas, lojas, condomínios e empresas.
-            </p>
+          <p className="mb-8 max-w-2xl text-base leading-8 text-slate-200 md:text-lg">
+            Montagem, manutenção e reparação com acompanhamento técnico, orçamento claro
+            e execução cuidada para habitação, comércio e condomínios.
+          </p>
 
-            <div className="flex flex-col sm:flex-row gap-3 mb-10">
-              <a href="#contacto" className="btn-primary text-base px-8 py-4 bg-amber-400 text-slate-950 hover:bg-amber-300">
-                Pedir orçamento
-                <ArrowRight size={18} />
-              </a>
-              <a
-                href="tel:+351000000000"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/10 px-8 py-4 text-base font-semibold text-white transition-colors hover:bg-white/15"
-              >
-                <Phone size={18} />
-                Ligar agora
-              </a>
-            </div>
-
-            <div className="grid sm:grid-cols-3 gap-3 max-w-3xl">
-              {badges.map(({ icon: Icon, text }) => (
-                <div key={text} className="flex items-center gap-2 rounded-lg border border-white/15 bg-white/10 px-3 py-3 text-sm text-slate-100 backdrop-blur-sm">
-                  <Icon size={17} className="text-amber-300 flex-shrink-0" />
-                  <span>{text}</span>
-                </div>
-              ))}
-            </div>
+          <div className="mb-10 flex flex-col gap-3 sm:flex-row">
+            <a href="#contacto" className="inline-flex items-center justify-center gap-2 rounded-md bg-white px-7 py-3.5 text-sm font-medium text-slate-900 transition-colors hover:bg-slate-100">
+              Pedir orçamento
+              <ArrowRight size={17} />
+            </a>
+            <a
+              href="tel:+351926422959"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-white/40 px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
+            >
+              <Phone size={17} />
+              +351 926 422 959
+            </a>
           </div>
 
-          <div className="hidden lg:block">
-            <div className="rounded-lg border border-white/15 bg-white/10 p-5 text-white backdrop-blur-md shadow-2xl">
-              <p className="text-sm font-semibold uppercase tracking-wider text-amber-200">Serviços rápidos</p>
-              <div className="mt-5 space-y-4">
-                {["Vidros partidos", "Estores encravados", "Caixilharia desalinhada"].map((item) => (
-                  <div key={item} className="flex items-center justify-between border-b border-white/10 pb-4 last:border-0 last:pb-0">
-                    <span className="font-semibold">{item}</span>
-                    <span className="text-sm text-slate-300">Orçamento</span>
-                  </div>
-                ))}
+          <div className="grid max-w-3xl gap-px border-y border-white/20 sm:grid-cols-3">
+            {badges.map(({ icon: Icon, text }) => (
+              <div key={text} className="flex items-center gap-3 py-4 text-sm text-slate-100 sm:px-4 first:sm:pl-0">
+                <Icon size={17} className="flex-shrink-0 text-slate-200" />
+                <span>{text}</span>
               </div>
-            </div>
+            ))}
           </div>
+        </div>
+      </div>
+
+      <div className="absolute inset-x-0 bottom-0 hidden border-t border-white/15 bg-slate-950/35 backdrop-blur-sm lg:block">
+        <div className="mx-auto grid max-w-7xl grid-cols-3 divide-x divide-white/15 px-4 sm:px-6 lg:px-8">
+          {["Vidros", "Caixilharia", "Estores"].map((item) => (
+            <div key={item} className="py-5">
+              <p className="font-heading text-sm font-medium text-white">{item}</p>
+              <p className="mt-1 text-sm text-slate-300">Avaliação e orçamento por marcação</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -23,14 +23,25 @@ npm install
 1. Vá a **Settings → API**
 2. Copie:
    - **Project URL** → `NEXT_PUBLIC_SUPABASE_URL`
-   - **anon / public key** → `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-   - **service_role key** → `SUPABASE_SERVICE_ROLE_KEY` (guarde em segredo!)
+   - **Publishable key** → `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+   - **Secret key** → `SUPABASE_SECRET_KEY` (guarde em segredo!)
 
 ### 2d. Criar ficheiro `.env.local`
 ```bash
 cp .env.local.example .env.local
 ```
 Edite `.env.local` e preencha com os valores copiados.
+
+### 2e. Configurar login da dashboard
+Defina também as credenciais simples para aceder a `/dashboard`:
+
+```bash
+DASHBOARD_USERNAME=admin
+DASHBOARD_PASSWORD=uma-password-forte
+DASHBOARD_AUTH_SECRET=um-segredo-longo-e-aleatorio
+```
+
+Use valores fortes em produção e adicione as mesmas variáveis no painel da Vercel.
 
 ## 3. Iniciar em desenvolvimento
 

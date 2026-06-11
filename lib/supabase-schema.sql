@@ -48,5 +48,5 @@ CREATE POLICY "Service role full access" ON contacts
 INSERT INTO contacts (name, email, phone, service, message, status) VALUES
   ('Maria Silva',    'maria.silva@email.com',  '+351 912 345 678', 'Substituição de vidro',              'Tenho um vidro partido na janela da sala. Pode fazer orçamento?', 'novo'),
   ('João Ferreira',  'joao.f@email.com',       '+351 963 456 789', 'Reparação de estores',               'O estore do quarto está preso, não sobe nem desce.', 'em_contacto'),
-  ('Ana Costa',      'ana.costa@gmail.com',    '+351 935 678 901', 'Manutenção de estruturas em alumínio','Janelas a deixar entrar água nas chuvas. Preciso de uma vistoria.', 'orcamento_enviado'),
+  ('Ana Costa',      'ana.costa@gmail.com',    '+351 935 678 901', 'Montagem e manutenção de estruturas em alumínio e PVC','Janelas a deixar entrar água nas chuvas. Preciso de uma vistoria.', 'orcamento_enviado'),
   ('Carlos Nunes',   'cnunes@empresa.pt',      '+351 916 789 012', 'Montagem de estores',                'Quero instalar estores em 3 divisões novas.', 'fechado');

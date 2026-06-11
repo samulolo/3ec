@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { DASHBOARD_SESSION_COOKIE, verifyDashboardSession } from "@/lib/dashboard-auth";
 import { createServerClient } from "@/lib/supabase";
 
 const VALID_STATUSES = new Set(["novo", "em_contacto", "orcamento_enviado", "fechado", "cancelado"]);
@@ -12,6 +13,12 @@ function apiErrorMessage(error) {
 
 function cleanText(value) {
   return typeof value === "string" ? value.trim() : "";
+}
+
+async function requireDashboardAuth(request) {
+  const token = request.cookies.get(DASHBOARD_SESSION_COOKIE)?.value;
+  if (await verifyDashboardSession(token)) return null;
+  return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
 }
 
 export async function POST(request) {
@@ -54,8 +61,11 @@ export async function POST(request) {
   }
 }
 
-export async function GET() {
+export async function GET(request) {
   try {
+    const authError = await requireDashboardAuth(request);
+    if (authError) return authError;
+
     const supabase = createServerClient();
 
     const { data, error } = await supabase
@@ -76,6 +86,9 @@ export async function GET() {
 
 export async function PATCH(request) {
   try {
+    const authError = await requireDashboardAuth(request);
+    if (authError) return authError;
+
     const body = await request.json();
     const { id, status } = body;
 

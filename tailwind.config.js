@@ -26,7 +26,8 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
+        sans: ["Roboto", "system-ui", "sans-serif"],
+        heading: ["Poppins", "Roboto", "system-ui", "sans-serif"],
       },
       animation: {
         "fade-in-up": "fadeInUp 0.6s ease-out",

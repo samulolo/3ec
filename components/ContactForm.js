@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Send, CheckCircle, AlertCircle, Phone, Mail, MapPin, Clock } from "lucide-react";
 
 const serviceOptions = [
-  "Manutenção de estruturas em alumínio",
+  "Montagem e manutenção de estruturas em alumínio e PVC",
   "Substituição de vidro",
   "Montagem de estores",
   "Reparação de estores",
@@ -12,7 +12,7 @@ const serviceOptions = [
 ];
 
 const contactInfo = [
-  { icon: Phone, label: "Telefone", value: "+351 000 000 000", href: "tel:+351000000000" },
+  { icon: Phone, label: "Telefone", value: "+351 926 422 959", href: "tel:+351926422959" },
   { icon: Mail, label: "Email", value: "geral@2ec.pt", href: "mailto:geral@2ec.pt" },
   { icon: MapPin, label: "Área de atuação", value: "Lisboa e arredores", href: null },
   { icon: Clock, label: "Horário", value: "Seg–Sex: 8h–18h", href: null },
@@ -47,8 +47,8 @@ export default function ContactForm() {
     <section id="contacto" className="py-24 bg-slate-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-14">
-          <span className="inline-block bg-amber-100 text-amber-800 text-sm font-semibold px-4 py-1.5 rounded-lg mb-4">
+        <div className="mb-14 text-center">
+          <span className="mb-4 inline-block font-heading text-xs font-medium uppercase tracking-[0.18em] text-slate-500">
             Contacto
           </span>
           <h2 className="section-title">Peça o seu orçamento</h2>
@@ -62,17 +62,17 @@ export default function ContactForm() {
           <div className="lg:col-span-2 space-y-4">
             {contactInfo.map(({ icon: Icon, label, value, href }) => (
               <div key={label} className="card flex items-start gap-4">
-                <div className="w-10 h-10 bg-slate-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Icon size={18} className="text-cyan-700" />
+                <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-md bg-slate-100">
+                  <Icon size={18} className="text-slate-700" />
                 </div>
                 <div>
-                  <p className="text-xs text-slate-400 font-medium uppercase tracking-wider mb-0.5">{label}</p>
+                  <p className="mb-0.5 text-xs font-medium uppercase tracking-[0.16em] text-slate-400">{label}</p>
                   {href ? (
-                    <a href={href} className="text-slate-700 font-semibold hover:text-cyan-700 transition-colors">
+                    <a href={href} className="font-medium text-slate-700 transition-colors hover:text-slate-950">
                       {value}
                     </a>
                   ) : (
-                    <p className="text-slate-700 font-semibold">{value}</p>
+                    <p className="font-medium text-slate-700">{value}</p>
                   )}
                 </div>
               </div>
@@ -84,10 +84,10 @@ export default function ContactForm() {
             <div className="card">
               {status === "success" ? (
                 <div className="text-center py-10">
-                  <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
                     <CheckCircle size={32} className="text-green-500" />
                   </div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-2">Mensagem enviada!</h3>
+                  <h3 className="mb-2 font-heading text-xl font-semibold text-slate-900">Mensagem enviada!</h3>
                   <p className="text-slate-500 mb-6">
                     Obrigado pelo contacto. Entraremos em contacto em breve.
                   </p>
@@ -119,7 +119,7 @@ export default function ContactForm() {
                         type="tel"
                         value={form.phone}
                         onChange={handleChange}
-                        placeholder="+351 000 000 000"
+                        placeholder="+351 926 422 959"
                         className="input-field"
                       />
                     </div>
