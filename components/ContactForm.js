@@ -2,14 +2,7 @@
 
 import { useState } from "react";
 import { Send, CheckCircle, AlertCircle, Phone, Mail, MapPin, Clock } from "lucide-react";
-
-const serviceOptions = [
-  "Montagem e manutenção de estruturas em alumínio e PVC",
-  "Substituição de vidro",
-  "Montagem de estores",
-  "Reparação de estores",
-  "Outro",
-];
+import { EMPTY_CUSTOMER_FORM, SERVICE_OPTIONS } from "@/lib/customer-model";
 
 const contactInfo = [
   { icon: Phone, label: "Telefone", value: "+351 926 422 959", href: "tel:+351926422959" },
@@ -19,7 +12,7 @@ const contactInfo = [
 ];
 
 export default function ContactForm() {
-  const [form, setForm] = useState({ name: "", email: "", phone: "", service: "", message: "" });
+  const [form, setForm] = useState(EMPTY_CUSTOMER_FORM);
   const [status, setStatus] = useState("idle"); // idle | loading | success | error
 
   const handleChange = (e) => {
@@ -37,7 +30,7 @@ export default function ContactForm() {
       });
       if (!res.ok) throw new Error("Erro ao enviar");
       setStatus("success");
-      setForm({ name: "", email: "", phone: "", service: "", message: "" });
+      setForm(EMPTY_CUSTOMER_FORM);
     } catch {
       setStatus("error");
     }
@@ -149,7 +142,7 @@ export default function ContactForm() {
                       className="input-field"
                     >
                       <option value="">Selecione um serviço</option>
-                      {serviceOptions.map((s) => (
+                      {SERVICE_OPTIONS.map((s) => (
                         <option key={s} value={s}>{s}</option>
                       ))}
                     </select>

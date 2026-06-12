@@ -1,10 +1,10 @@
 import { Award, Users, ThumbsUp, MapPin } from "lucide-react";
 
 const stats = [
-  { icon: Award, value: "10+", label: "Anos de experiência" },
-  { icon: Users, value: "500+", label: "Clientes satisfeitos" },
+  { icon: Award, value: "5+", label: "Anos de experiência" },
+  { icon: Users, value: "10+", label: "Clientes satisfeitos" },
   { icon: ThumbsUp, value: "98%", label: "Taxa de satisfação" },
-  { icon: MapPin, value: "Lisboa", label: "e arredores" },
+  { icon: MapPin, value: "Baixa da banheira", label: "e arredores" },
 ];
 
 export default function About() {
@@ -12,7 +12,6 @@ export default function About() {
     <section id="sobre" className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          {/* Left – text */}
           <div>
             <span className="mb-4 inline-block font-heading text-xs font-medium uppercase tracking-[0.18em] text-slate-500">
               Sobre a 2EC
@@ -41,7 +40,6 @@ export default function About() {
             </a>
           </div>
 
-          {/* Right – stats grid */}
           <div className="grid grid-cols-2 gap-4">
             {stats.map(({ icon: Icon, value, label }) => (
               <div

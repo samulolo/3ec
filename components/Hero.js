@@ -57,7 +57,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 hidden border-t border-white/15 bg-slate-950/35 backdrop-blur-sm lg:block">
+      {/* <div className="absolute inset-x-0 bottom-0 hidden border-t border-white/15 bg-slate-950/35 backdrop-blur-sm lg:block">
         <div className="mx-auto grid max-w-7xl grid-cols-3 divide-x divide-white/15 px-4 sm:px-6 lg:px-8">
           {["Vidros", "Caixilharia", "Estores"].map((item) => (
             <div key={item} className="py-5">
@@ -66,7 +66,7 @@ export default function Hero() {
             </div>
           ))}
         </div>
-      </div>
+      </div> */}
     </section>
   );
 }

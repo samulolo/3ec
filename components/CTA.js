@@ -1,4 +1,7 @@
+'use client'
+
 import { ArrowRight, Phone } from "lucide-react";
+
 
 export default function CTA() {
   return (
@@ -23,7 +26,9 @@ export default function CTA() {
             <Phone size={18} />
             Ligar agora
           </a>
+
         </div>
+        
       </div>
     </section>
 
