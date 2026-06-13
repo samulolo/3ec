@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Background rounded square -->
+  <rect width="32" height="32" rx="7" fill="#0E1F7A"/>
+
+  <!-- Window frame outer -->
+  <rect x="5" y="5" width="22" height="22" rx="2.5" fill="none" stroke="#2563EB" stroke-width="2"/>
+
+  <!-- Horizontal divider -->
+  <line x1="5" y1="14" x2="27" y2="14" stroke="#2563EB" stroke-width="1.5"/>
+
+  <!-- Vertical divider -->
+  <line x1="16" y1="14" x2="16" y2="27" stroke="#2563EB" stroke-width="1.5"/>
+
+  <!-- Top-left pane highlight -->
+  <rect x="6.5" y="6.5" width="8" height="6.5" rx="1" fill="#2563EB" opacity="0.25"/>
+
+  <!-- Top-right pane highlight -->
+  <rect x="17.5" y="6.5" width="8" height="6.5" rx="1" fill="#ffffff" opacity="0.12"/>
+</svg>
