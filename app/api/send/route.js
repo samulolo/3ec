@@ -17,16 +17,16 @@ export async function POST(request) {
         const body = await request.json();
         const { name, email } = body ?? {};
 
-        // if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        //     return Response.json({ error: "Email do destinatário inválido." }, { status: 400 });
-        // }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            return Response.json({ error: "Email do destinatário inválido." }, { status: 400 });
+        }
 
         const fileBuffer = await getQuoteFile();
 
         const { data, error } = await resend.emails.send({
-            from: "2EC Alumínio <onboarding@resend.dev>",
-            to: ["eliseufranco26@gmail.com"],
-            subject: "O seu orçamento — 2EC Alumínio, Vidro e Estores",
+            from: "Caixilhoaqui <onboarding@resend.dev>",
+            to: [email],
+            subject: "O seu orçamento — Caixilhoaqui",
             html: QuoteTemplate({ client_name: name }),
             attachments: [
                 {

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 370" fill="none">
+
+  <!-- ══ Ícone da janela 3D ══ -->
+
+  <!-- Profundidade direita -->
+  <polygon points="328,48 368,28 368,188 328,208" fill="#0B1A72"/>
+  <!-- Profundidade inferior -->
+  <polygon points="152,208 328,208 368,188 192,188" fill="#07125A"/>
+  <!-- Face frontal (moldura exterior) -->
+  <rect x="152" y="48" width="176" height="160" rx="3" fill="#0E1F7A"/>
+  <!-- Interior branco -->
+  <rect x="167" y="63" width="146" height="130" fill="white"/>
+
+  <!-- Painel esquerdo (frontal, fechado) -->
+  <rect x="169" y="65" width="64" height="126" fill="white" stroke="#0E1F7A" stroke-width="3.5"/>
+  <!-- Puxador esquerdo -->
+  <rect x="225" y="124" width="4" height="18" rx="2" fill="#0E1F7A"/>
+
+  <!-- Painel direito (aberto em perspetiva) -->
+  <polygon points="235,65 311,73 311,185 235,191" fill="white"/>
+  <polygon points="235,65 311,73 311,185 235,191" fill="none" stroke="#2563EB" stroke-width="3.5"/>
+  <!-- Puxador direito em perspetiva -->
+  <polygon points="268,126 276,127 276,145 268,144" fill="#2563EB" rx="1"/>
+
+  <!-- Borda interior da moldura -->
+  <rect x="167" y="63" width="146" height="130" fill="none" stroke="#0E1F7A" stroke-width="3"/>
+
+  <!-- ══ Texto numa linha com duas cores ══ -->
+  <text
+    x="260"
+    y="300"
+    text-anchor="middle"
+    font-family="'Arial Black', Arial, Helvetica, sans-serif"
+    font-weight="900"
+    font-size="78"
+    letter-spacing="-1"
+  >
+    <tspan fill="#0E1F7A">Caixilho</tspan><tspan fill="#2563EB">aqui</tspan>
+  </text>
+
+</svg>

@@ -167,11 +167,11 @@ export default function Dashboard() {
             <div className="h-6 w-px shrink-0 bg-slate-200" />
             <div className="flex min-w-0 items-center gap-3">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-slate-900">
-                <span className="font-heading text-xs font-semibold text-white">2EC</span>
+                <span className="font-heading text-xs font-semibold text-white">Caixilhoaqui</span>
               </div>
               <div className="min-w-0">
                 <p className="truncate font-heading font-semibold leading-tight text-slate-900">Gestão de contactos</p>
-                <p className="truncate text-xs font-medium text-slate-400">Pipeline comercial da 2EC</p>
+                <p className="truncate text-xs font-medium text-slate-400">Pipeline comercial da Caixilhoaqui</p>
               </div>
             </div>
           </div>
@@ -209,7 +209,7 @@ export default function Dashboard() {
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <a href="mailto:geral@2ec.pt" className="inline-flex items-center gap-2 rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-700">
+              <a href="mailto:geral@caixilhoaqui.pt" className="inline-flex items-center gap-2 rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-700">
                 <Send size={15} />
                 Email
               </a>

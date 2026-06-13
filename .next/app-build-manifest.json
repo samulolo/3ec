@@ -1,57 +1,15 @@
 {
   "pages": {
-    "/_not-found/page": [
-      "static/chunks/webpack-c81f7fd28659d64f.js",
-      "static/chunks/fd9d1056-b70a2345858dbb25.js",
-      "static/chunks/117-822935716aaf6dc0.js",
-      "static/chunks/main-app-8f0d724aceb990c6.js",
-      "static/chunks/app/_not-found/page-4f8a958438a1f7e5.js"
+    "/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/page.js"
     ],
     "/layout": [
-      "static/chunks/webpack-c81f7fd28659d64f.js",
-      "static/chunks/fd9d1056-b70a2345858dbb25.js",
-      "static/chunks/117-822935716aaf6dc0.js",
-      "static/chunks/main-app-8f0d724aceb990c6.js",
-      "static/css/355f39566fa2c8e9.css",
-      "static/chunks/app/layout-46b00ffb403d2fa3.js"
-    ],
-    "/page": [
-      "static/chunks/webpack-c81f7fd28659d64f.js",
-      "static/chunks/fd9d1056-b70a2345858dbb25.js",
-      "static/chunks/117-822935716aaf6dc0.js",
-      "static/chunks/main-app-8f0d724aceb990c6.js",
-      "static/chunks/767-324b048b62c1d901.js",
-      "static/chunks/640-e534694782fb3a21.js",
-      "static/chunks/app/page-86978e90099993c1.js"
-    ],
-    "/login/page": [
-      "static/chunks/webpack-c81f7fd28659d64f.js",
-      "static/chunks/fd9d1056-b70a2345858dbb25.js",
-      "static/chunks/117-822935716aaf6dc0.js",
-      "static/chunks/main-app-8f0d724aceb990c6.js",
-      "static/chunks/app/login/page-bb8e67433f18493f.js"
-    ],
-    "/login/layout": [
-      "static/chunks/webpack-c81f7fd28659d64f.js",
-      "static/chunks/fd9d1056-b70a2345858dbb25.js",
-      "static/chunks/117-822935716aaf6dc0.js",
-      "static/chunks/main-app-8f0d724aceb990c6.js",
-      "static/chunks/app/login/layout-bca77edd9acf62e5.js"
-    ],
-    "/dashboard/page": [
-      "static/chunks/webpack-c81f7fd28659d64f.js",
-      "static/chunks/fd9d1056-b70a2345858dbb25.js",
-      "static/chunks/117-822935716aaf6dc0.js",
-      "static/chunks/main-app-8f0d724aceb990c6.js",
-      "static/chunks/767-324b048b62c1d901.js",
-      "static/chunks/app/dashboard/page-4806ca11c1a95437.js"
-    ],
-    "/dashboard/layout": [
-      "static/chunks/webpack-c81f7fd28659d64f.js",
-      "static/chunks/fd9d1056-b70a2345858dbb25.js",
-      "static/chunks/117-822935716aaf6dc0.js",
-      "static/chunks/main-app-8f0d724aceb990c6.js",
-      "static/chunks/app/dashboard/layout-cc567a6e447c763b.js"
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/css/app/layout.css",
+      "static/chunks/app/layout.js"
     ]
   }
 }

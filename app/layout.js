@@ -1,13 +1,13 @@
 import "./globals.css";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://2ec.pt";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://caixilhoaqui.com";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
-    default: "2EC – Alumínio, Vidro e Estores em Lisboa",
-    template: "%s | 2EC Alumínio, Vidro e Estores",
+    default: "Caixilhoaqui em Lisboa",
+    template: "%s | Caixilhoaqui",
   },
 
   description:
@@ -21,15 +21,15 @@ export const metadata = {
     "reparação estores Lisboa",
     "janelas PVC",
     "portas alumínio",
-    "2EC alumínio",
+    "Caixilhoaqui alumínio",
     "manutenção caixilharia",
     "vidros duplos Lisboa",
   ],
 
-  authors: [{ name: "2EC Alumínio, Vidro e Estores" }],
+  authors: [{ name: "Caixilhoaqui" }],
 
-  creator: "2EC",
-  publisher: "2EC",
+  creator: "Caixilhoaqui",
+  publisher: "Caixilhoaqui",
 
   alternates: {
     canonical: SITE_URL,
@@ -50,8 +50,8 @@ export const metadata = {
     type: "website",
     locale: "pt_PT",
     url: SITE_URL,
-    siteName: "2EC Alumínio, Vidro e Estores",
-    title: "2EC – Alumínio, Vidro e Estores em Lisboa",
+    siteName: "Caixilhoaqui",
+    title: "Caixilhoaqui em Lisboa",
     description:
       "Montagem e manutenção de caixilharia em alumínio e PVC, substituição de vidro e reparação de estores. Lisboa e arredores. Orçamento gratuito.",
     images: [
@@ -59,14 +59,14 @@ export const metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "2EC Alumínio, Vidro e Estores – Lisboa",
+        alt: "Caixilhoaqui – Lisboa",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "2EC – Alumínio, Vidro e Estores em Lisboa",
+    title: "Caixilhoaqui em Lisboa",
     description:
       "Montagem, manutenção e reparação de caixilharia em alumínio, PVC, vidro e estores. Orçamento gratuito em 24h.",
     images: ["/og-image.jpg"],
@@ -87,12 +87,12 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "@id": `${SITE_URL}/#business`,
-  name: "2EC Alumínio, Vidro e Estores",
+  name: "Caixilhoaqui",
   description:
     "Especialistas em montagem e manutenção de caixilharia em alumínio e PVC, substituição de vidro, montagem e reparação de estores em Lisboa e arredores.",
   url: SITE_URL,
   telephone: "+351926422959",
-  email: "geral@2ec.pt",
+  email: "geral@caixilhoaqui.pt",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Lisboa",
@@ -123,7 +123,7 @@ const jsonLd = {
   ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Serviços 2EC",
+    name: "Serviços Caixilhoaqui",
     itemListElement: [
       {
         "@type": "Offer",

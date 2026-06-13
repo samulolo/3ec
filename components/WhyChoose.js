@@ -34,11 +34,11 @@ export default function WhyChoose() {
         <div className="grid gap-12 lg:grid-cols-[0.78fr_1fr] lg:items-start">
           <div>
             <span className="mb-4 inline-block font-heading text-xs font-medium uppercase tracking-[0.18em] text-slate-500">
-              Porque escolher a 2EC
+              Porque escolher a Caixilhoaqui
             </span>
             <h2 className="section-title">Rigor técnico, comunicação simples e execução profissional.</h2>
             <p className="mt-4 max-w-xl text-base leading-7 text-slate-500">
-              A 2EC acompanha cada intervenção com proximidade, desde o primeiro contacto
+              A Caixilhoaqui acompanha cada intervenção com proximidade, desde o primeiro contacto
               até à conclusão do serviço.
             </p>
           </div>

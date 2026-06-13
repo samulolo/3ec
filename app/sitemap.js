@@ -1,4 +1,4 @@
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://2ec.pt";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://caixilhoaqui.pt";
 
 export default function sitemap() {
   return [

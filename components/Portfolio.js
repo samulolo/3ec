@@ -42,7 +42,7 @@ export default function Portfolio() {
             <span className="font-heading text-xs font-medium uppercase tracking-[0.18em] text-slate-500">
               Portfólio
             </span>
-            <h2 className="section-title mt-4">Trabalhos realizados pela 2EC</h2>
+            <h2 className="section-title mt-4">Trabalhos realizados pela Caixilhoaqui</h2>
             <p className="mt-3 max-w-2xl text-base leading-7 text-slate-500">
               Alguns exemplos reais de intervenções em alumínio, portas, caixilharia e vidro.
             </p>

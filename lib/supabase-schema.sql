@@ -1,7 +1,23 @@
 -- ====================================================
--- Schema SQL para a base de dados da 2EC no Supabase
+-- Schema SQL para a base de dados da Caixilhoaqui no Supabase
 -- Execute este SQL no SQL Editor do Supabase
 -- ====================================================
+
+-- ────────────────────────────────────────────────────
+-- PASSO 0: Criar utilizador admin no Supabase Auth
+-- ────────────────────────────────────────────────────
+-- O login da dashboard é verificado via Supabase Auth.
+-- Cria o utilizador admin em:
+--   Supabase Dashboard → Authentication → Users → Add user
+--
+-- Preenche:
+--   Email:    o.teu@email.com
+--   Password: (password forte)
+--   Auto Confirm User: ✓ (marcar)
+--
+-- Guarda essas credenciais — são as que usarás em /login.
+-- Não é necessário qualquer SQL para criar utilizadores Auth.
+-- ────────────────────────────────────────────────────
 
 -- Tabela de contactos
 CREATE TABLE IF NOT EXISTS contacts (

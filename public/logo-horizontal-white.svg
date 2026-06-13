@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 60" fill="none">
+  <!-- Ícone da janela — versão branca para fundo escuro -->
+  <polygon points="49,5 58,1 58,54 49,58" fill="rgba(255,255,255,0.6)"/>
+  <polygon points="4,58 49,58 58,54 13,50" fill="rgba(255,255,255,0.4)"/>
+  <rect x="4" y="5" width="45" height="53" rx="2" fill="white"/>
+  <rect x="10" y="11" width="33" height="41" fill="rgba(15,23,42,0.08)"/>
+  <rect x="11" y="12" width="14" height="39" fill="white" stroke="rgba(15,23,42,0.25)" stroke-width="1.8"/>
+  <rect x="22" y="29" width="2" height="7" rx="1" fill="rgba(15,23,42,0.4)"/>
+  <polygon points="26,12 43,14 43,50 26,51" fill="white"/>
+  <polygon points="26,12 43,14 43,50 26,51" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.8"/>
+  <polygon points="33,29 37,30 37,37 33,36" fill="rgba(255,255,255,0.8)"/>
+  <rect x="10" y="11" width="33" height="41" fill="none" stroke="rgba(15,23,42,0.25)" stroke-width="1.8"/>
+
+  <!-- Texto branco -->
+  <text
+    x="70"
+    y="44"
+    font-family="'Arial Black', Arial, Helvetica, sans-serif"
+    font-weight="900"
+    font-size="34"
+    letter-spacing="-0.5"
+    fill="white"
+  >Caixilhoaqui</text>
+</svg>

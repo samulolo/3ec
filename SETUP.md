@@ -1,9 +1,9 @@
-# 2EC – Guia de Setup
+# Caixilhoaqui – Guia de Setup
 
 ## 1. Instalar dependências
 
 ```bash
-cd 2EC
+cd Caixilhoaqui
 npm install
 ```
 
@@ -69,7 +69,7 @@ npm start
 ## Estrutura do projeto
 
 ```
-2EC/
+Caixilhoaqui/
 ├── app/
 │   ├── page.js              ← Landing page
 │   ├── layout.js            ← Layout global + metadata SEO

@@ -14,14 +14,14 @@ export default function About() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div>
             <span className="mb-4 inline-block font-heading text-xs font-medium uppercase tracking-[0.18em] text-slate-500">
-              Sobre a 2EC
+              Sobre a Caixilhoaqui
             </span>
             <h2 className="section-title mb-6">
               Experiência e rigor ao seu serviço
             </h2>
             <div className="space-y-4 text-slate-500 leading-relaxed">
               <p>
-                A <strong className="text-slate-700">2EC</strong> é uma empresa especializada em alumínio,
+                A <strong className="text-slate-700">Caixilhoaqui</strong> é uma empresa especializada em alumínio,
                 vidro e estores, preparada para responder a intervenções urgentes, reparações planeadas
                 e trabalhos de manutenção em habitação, comércio e condomínios.
               </p>

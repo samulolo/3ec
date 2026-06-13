@@ -8,7 +8,7 @@ const badges = [
 
 export default function Hero() {
   return (
-    <section className="relative min-h-[88vh] overflow-hidden bg-slate-950">
+    <section className="relative min-h-[100vh] overflow-hidden bg-slate-950">
       <div
         className="absolute inset-0 bg-cover bg-center"
         style={{
@@ -20,7 +20,7 @@ export default function Hero() {
       <div className="relative mx-auto flex min-h-[88vh] max-w-7xl items-center px-4 pb-14 pt-28 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <p className="mb-5 font-heading text-sm font-medium uppercase tracking-[0.18em] text-slate-200">
-            2EC Alumínio, Vidro e Estores
+            Caixilhoaqui
           </p>
 
           <h1 className="mb-6 font-heading text-4xl font-semibold leading-tight text-white sm:text-5xl md:text-6xl">

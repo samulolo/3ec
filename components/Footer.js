@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
 import Link from "next/link";
 
@@ -21,14 +22,14 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
           {/* Brand */}
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="flex h-9 w-9 items-center justify-center rounded-md bg-white">
-                <span className="font-heading text-sm font-semibold text-slate-950">2EC</span>
-              </div>
-              <div>
-                <p className="font-heading text-base font-semibold leading-tight text-white">2EC</p>
-                <p className="text-slate-500 text-xs">Alumínio & Vidro</p>
-              </div>
+            <div className="mb-4">
+              <Image
+                src="/logo-horizontal-white.svg"
+                alt="Caixilhoaqui"
+                width={200}
+                height={40}
+                className="h-9 w-auto object-contain"
+              />
             </div>
             <p className="text-sm leading-relaxed max-w-xs">
               Especialistas em alumínio, PVC, vidro e estores. Qualidade e rigor em cada projeto.
@@ -64,7 +65,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2 text-sm">
                 <Mail size={14} className="flex-shrink-0 text-slate-500" />
-                <a href="mailto:geral@2ec.pt" className="hover:text-white transition-colors">geral@2ec.pt</a>
+                <a href="mailto:geral@caixilhoaqui.pt" className="hover:text-white transition-colors">geral@caixilhoaqui.pt</a>
               </li>
               <li className="flex items-start gap-2 text-sm">
                 <MapPin size={14} className="mt-0.5 flex-shrink-0 text-slate-500" />
@@ -88,7 +89,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
-          <p>© {new Date().getFullYear()} 2EC. Todos os direitos reservados.</p>
+          <p>© {new Date().getFullYear()} Caixilhoaqui. Todos os direitos reservados.</p>
           <p className="text-slate-600">NIF: 000 000 000</p>
         </div>
       </div>

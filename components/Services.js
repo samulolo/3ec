@@ -24,7 +24,7 @@ const services = [
     icon: SlidersHorizontal,
     title: "Estores",
     subtitle: "Montagem e reparação",
-    image: "/services/estores-card.jpg",
+    image: "/services/estores-card.png",
     description:
       "Montagem de estores novos e reparação de estores existentes, incluindo enroladores, fitas, molas e lâminas danificadas.",
     features: ["Estores de rolo", "Venezianas", "Estores de lâminas", "Fitas, molas e enroladores"],
@@ -43,7 +43,7 @@ export default function Services() {
             Alumínio, PVC, vidro e estores<br className="hidden sm:block" /> com execução cuidada
           </h2>
           <p className="section-subtitle">
-            Foco nos serviços essenciais da 2EC, com resposta clara, orçamento objetivo
+            Foco nos serviços essenciais da Caixilhoaqui, com resposta clara, orçamento objetivo
             e acabamento profissional em cada intervenção.
           </p>
         </div>

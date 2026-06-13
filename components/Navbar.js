@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X, Phone } from "lucide-react";
 
 const navLinks = [
@@ -32,18 +33,15 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <Link href="/" className="group flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-md bg-slate-900 transition-colors group-hover:bg-slate-700">
-              <span className="font-heading text-sm font-semibold leading-none text-white">2EC</span>
-            </div>
-            <div className="hidden sm:block">
-              <p className={`font-heading text-base font-semibold leading-tight transition-colors ${scrolled ? "text-slate-900" : "text-white"}`}>
-                2EC
-              </p>
-              <p className={`text-xs leading-tight transition-colors ${scrolled ? "text-slate-500" : "text-slate-200"}`}>
-                Alumínio & Vidro
-              </p>
-            </div>
+          <Link href="/" className="group flex items-center">
+            <Image
+              src={scrolled ? "/logo-horizontal.svg" : "/logo-horizontal-white.svg"}
+              alt="Caixilhoaqui"
+              width={200}
+              height={40}
+              priority
+              className="h-9 w-auto object-contain transition-opacity duration-200"
+            />
           </Link>
 
           {/* Desktop nav */}
@@ -53,8 +51,8 @@ export default function Navbar() {
                 key={l.href}
                 href={l.href}
                 className={`text-sm font-medium transition-colors ${
-                  scrolled ? "text-slate-600" : "text-white/90"
-                } hover:text-slate-950 ${scrolled ? "" : "hover:text-white"}`}
+                  scrolled ? "text-slate-600 hover:text-slate-950" : "text-white/90 hover:text-white"
+                }`}
               >
                 {l.label}
               </a>
@@ -72,11 +70,14 @@ export default function Navbar() {
               <Phone size={15} />
               +351 926 422 959
             </a>
-            <a href="#contacto" className={`hidden rounded-md px-5 py-2.5 text-sm font-medium transition-colors md:block ${
-              scrolled
-                ? "bg-slate-900 text-white hover:bg-slate-700"
-                : "bg-white text-slate-900 hover:bg-slate-100"
-            }`}>
+            <a
+              href="#contacto"
+              className={`hidden rounded-md px-5 py-2.5 text-sm font-medium transition-colors md:block ${
+                scrolled
+                  ? "bg-slate-900 text-white hover:bg-slate-700"
+                  : "bg-white text-slate-900 hover:bg-slate-100"
+              }`}
+            >
               Pedir orçamento
             </a>
             <button

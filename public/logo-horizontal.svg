@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 60" fill="none">
+
+  <!-- Ícone da janela — versão pequena (56px tall) -->
+
+  <!-- Profundidade direita -->
+  <polygon points="49,5 58,1 58,54 49,58" fill="#0B1A72"/>
+  <!-- Profundidade inferior -->
+  <polygon points="4,58 49,58 58,54 13,50" fill="#07125A"/>
+  <!-- Face frontal -->
+  <rect x="4" y="5" width="45" height="53" rx="2" fill="#0E1F7A"/>
+  <!-- Interior -->
+  <rect x="10" y="11" width="33" height="41" fill="white"/>
+
+  <!-- Painel esquerdo -->
+  <rect x="11" y="12" width="14" height="39" fill="white" stroke="#0E1F7A" stroke-width="1.8"/>
+  <!-- Puxador esquerdo -->
+  <rect x="22" y="29" width="2" height="7" rx="1" fill="#0E1F7A"/>
+
+  <!-- Painel direito (perspetiva) -->
+  <polygon points="26,12 43,14 43,50 26,51" fill="white"/>
+  <polygon points="26,12 43,14 43,50 26,51" fill="none" stroke="#2563EB" stroke-width="1.8"/>
+  <!-- Puxador direito -->
+  <polygon points="33,29 37,30 37,37 33,36" fill="#2563EB"/>
+
+  <!-- Borda interior -->
+  <rect x="10" y="11" width="33" height="41" fill="none" stroke="#0E1F7A" stroke-width="1.8"/>
+
+  <!-- Texto -->
+  <text
+    x="70"
+    y="44"
+    font-family="'Arial Black', Arial, Helvetica, sans-serif"
+    font-weight="900"
+    font-size="34"
+    letter-spacing="-0.5"
+  >
+    <tspan fill="#0E1F7A">Caixilho</tspan><tspan fill="#2563EB">aqui</tspan>
+  </text>
+
+</svg>
