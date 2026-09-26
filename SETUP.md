@@ -32,16 +32,17 @@ cp .env.local.example .env.local
 ```
 Edite `.env.local` e preencha com os valores copiados.
 
-### 2e. Configurar login da dashboard
-Defina também as credenciais simples para aceder a `/dashboard`:
+### 2e. Autenticação da dashboard
+Por agora a autenticação está **desativada**: `/dashboard` e `/api/admin/*` abrem sem login.
+
+Para voltar a exigir login (credenciais verificadas no Supabase Auth, sessão em cookie assinado):
 
 ```bash
-DASHBOARD_USERNAME=admin
-DASHBOARD_PASSWORD=uma-password-forte
+DASHBOARD_AUTH_ENABLED=true
 DASHBOARD_AUTH_SECRET=um-segredo-longo-e-aleatorio
 ```
 
-Use valores fortes em produção e adicione as mesmas variáveis no painel da Vercel.
+Os utilizadores criam-se no Supabase em **Authentication → Users**. Defina as mesmas variáveis na Vercel.
 
 ### 2f. Módulos de gestão (migração 002)
 Depois de `lib/supabase-schema.sql`, execute também no **SQL Editor**:

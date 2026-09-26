@@ -1,4 +1,5 @@
 import AdminShell from "@/components/admin/Shell";
+import { isDashboardAuthEnabled } from "@/lib/dashboard-auth";
 
 export const metadata = {
   title: "Gestão",
@@ -6,5 +7,5 @@ export const metadata = {
 };
 
 export default function DashboardLayout({ children }) {
-  return <AdminShell>{children}</AdminShell>;
+  return <AdminShell authEnabled={isDashboardAuthEnabled()}>{children}</AdminShell>;
 }

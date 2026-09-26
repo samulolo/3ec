@@ -87,7 +87,7 @@ function NavLinks({ pathname, onNavigate }) {
   );
 }
 
-export default function AdminShell({ children }) {
+export default function AdminShell({ children, authEnabled = true }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -114,10 +114,14 @@ export default function AdminShell({ children }) {
         <ExternalLink size={16} />
         Ver site
       </Link>
-      <button type="button" onClick={logout} className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">
-        <LogOut size={16} />
-        Sair
-      </button>
+      {authEnabled ? (
+        <button type="button" onClick={logout} className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">
+          <LogOut size={16} />
+          Sair
+        </button>
+      ) : (
+        <p className="px-3 py-2 text-[11px] leading-4 text-amber-700">Autenticação desativada — acesso sem login.</p>
+      )}
     </div>
   );
 
