@@ -1,8 +1,7 @@
 import { useState } from "react";
 import StatusBadge from "./StatusBadge";
-import { ChevronDown, Import } from "lucide-react";
-import { STATUS_ORDER } from "@/app/dashboard/page";
-import { STATUS_CONFIG } from "@/app/dashboard/page";
+import { ChevronDown } from "lucide-react";
+import { STATUS_CONFIG, STATUS_ORDER } from "@/lib/contact-status";
 import clsx from "clsx";
 
 

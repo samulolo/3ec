@@ -1,5 +1,5 @@
 
-import { STATUS_CONFIG } from "@/app/dashboard/page";
+import { STATUS_CONFIG } from "@/lib/contact-status";
 import clsx from "clsx";
 
 function StatusBadge({ status }) {

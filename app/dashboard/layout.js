@@ -1,8 +1,10 @@
+import AdminShell from "@/components/admin/Shell";
+
 export const metadata = {
-  title: "Dashboard",
+  title: "Gestão",
   robots: { index: false, follow: false },
 };
 
 export default function DashboardLayout({ children }) {
-  return children;
+  return <AdminShell>{children}</AdminShell>;
 }
