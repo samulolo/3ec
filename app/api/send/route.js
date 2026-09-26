@@ -1,9 +1,9 @@
-import { Resend } from 'resend';
+import { getMailer } from '@/lib/admin/mailer';
+import { isAuthenticated } from '@/lib/admin/api';
 import QuoteTemplate from '@/components/templates/Quote';
 import fs from 'fs/promises';
 import path from 'path';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 const QUOTE_FILENAME = 'orcamento_2ec.pdf';
 
@@ -14,6 +14,10 @@ async function getQuoteFile() {
 
 export async function POST(request) {
     try {
+        if (!(await isAuthenticated(request))) {
+            return Response.json({ error: "Não autorizado." }, { status: 401 });
+        }
+
         const body = await request.json();
         const { name, email } = body ?? {};
 
@@ -23,7 +27,7 @@ export async function POST(request) {
 
         const fileBuffer = await getQuoteFile();
 
-        const { data, error } = await resend.emails.send({
+        const { data, error } = await getMailer().emails.send({
             from: "Caixilhoaqui <onboarding@resend.dev>",
             to: [email],
             subject: "O seu orçamento — Caixilhoaqui",

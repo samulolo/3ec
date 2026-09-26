@@ -76,22 +76,27 @@ export async function PATCH(request) {
     if (authError) return authError;
 
     const body = await request.json();
-    const { id, status } = body;
+    const { id, status, notes } = body;
 
-    if (!id || !status) {
-      return NextResponse.json({ error: "ID e status são obrigatórios." }, { status: 400 });
+    if (!id || (status === undefined && notes === undefined)) {
+      return NextResponse.json({ error: "ID e estado ou notas são obrigatórios." }, { status: 400 });
     }
 
-    if (!VALID_STATUSES.has(status)) {
-      return NextResponse.json({ error: "Estado inválido." }, { status: 400 });
+    const patch = {};
+    if (status !== undefined) {
+      if (!VALID_STATUSES.has(status)) {
+        return NextResponse.json({ error: "Estado inválido." }, { status: 400 });
+      }
+      patch.status = status;
+      patch.quote_sent = [CUSTOMER_STATUS.QUOTE_SENT, CUSTOMER_STATUS.CLOSED].includes(status);
     }
+    if (notes !== undefined) patch.notes = typeof notes === "string" ? notes.trim() || null : null;
 
     const supabase = createServerClient();
-    const quoteSent = [CUSTOMER_STATUS.QUOTE_SENT, CUSTOMER_STATUS.CLOSED].includes(status);
 
     const { data, error } = await supabase
       .from("contacts")
-      .update({ status, quote_sent: quoteSent })
+      .update(patch)
       .eq("id", id)
       .select()
       .single();
@@ -101,6 +106,26 @@ export async function PATCH(request) {
     }
 
     return NextResponse.json({ success: true, data });
+  } catch (err) {
+    console.error("API error:", err);
+    return NextResponse.json({ error: apiErrorMessage(err) }, { status: 500 });
+  }
+}
+
+export async function DELETE(request) {
+  try {
+    const authError = await requireDashboardAuth(request);
+    if (authError) return authError;
+
+    const id = new URL(request.url).searchParams.get("id");
+    if (!id) return NextResponse.json({ error: "ID obrigatório." }, { status: 400 });
+
+    const supabase = createServerClient();
+    const { error } = await supabase.from("contacts").delete().eq("id", id);
+    if (error) {
+      return NextResponse.json({ error: "Erro ao apagar contacto." }, { status: 500 });
+    }
+    return NextResponse.json({ success: true });
   } catch (err) {
     console.error("API error:", err);
     return NextResponse.json({ error: apiErrorMessage(err) }, { status: 500 });
