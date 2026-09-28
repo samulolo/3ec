@@ -22,7 +22,7 @@ const projects = [
   {
     title: "Porta com vidro texturado",
     subtitle: "Portas",
-    image: "/portfolio/porta-aluminio-vidro.jpg",
+    image: "/portfolio/porta-vidro-texturado.jpg",
     description: "Porta dupla em alumínio branco com painéis de vidro decorativo e painel inferior liso.",
   },
   {
