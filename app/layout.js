@@ -11,19 +11,20 @@ export const metadata = {
   },
 
   description:
-    "Especialistas em montagem e manutenção de caixilharia em alumínio e PVC, substituição de vidro, montagem e reparação de estores em Lisboa e arredores. Orçamento gratuito em 24h.",
+    "Especialistas em montagem e manutenção de caixilharia em alumínio e PVC, substituição de vidro, montagem e reparação de estores na baixa da banheira e arredores. Orçamento gratuito em 24h.",
 
   keywords: [
-    "alumínio Lisboa",
+    "alumínio Baixa da banheira",
     "caixilharia alumínio",
     "substituição vidro Lisboa",
     "montagem estores",
-    "reparação estores Lisboa",
+    "reparação estores Baixa da banheira",
     "janelas PVC",
     "portas alumínio",
     "Caixilhoaqui alumínio",
     "manutenção caixilharia",
     "vidros duplos Lisboa",
+    "montagem de toldos",
   ],
 
   authors: [{ name: "Caixilhoaqui" }],
@@ -51,9 +52,9 @@ export const metadata = {
     locale: "pt_PT",
     url: SITE_URL,
     siteName: "Caixilhoaqui",
-    title: "Caixilhoaqui em Lisboa",
+    title: "Caixilhoaqui Baixa da banheira",
     description:
-      "Montagem e manutenção de caixilharia em alumínio e PVC, substituição de vidro e reparação de estores. Lisboa e arredores. Orçamento gratuito.",
+      "Montagem e manutenção de caixilharia em alumínio e PVC, substituição de vidro e reparação de estores. Baixa da banheira e arredores. Orçamento gratuito.",
     images: [
       {
         url: "/og-image.jpg",
@@ -93,12 +94,12 @@ const jsonLd = {
   description:
     "Especialistas em montagem e manutenção de caixilharia em alumínio e PVC, substituição de vidro, montagem e reparação de estores em Lisboa e arredores.",
   url: SITE_URL,
-  telephone: "+351926422959",
+  telephone: "+351922245834",
   email: "geral@caixilhoaqui.pt",
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Lisboa",
-    addressRegion: "Lisboa",
+    addressLocality: "Baixa da banheira",
+    addressRegion: "Baixa da banheira",
     addressCountry: "PT",
   },
   geo: {

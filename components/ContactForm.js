@@ -7,7 +7,7 @@ import { EMPTY_CUSTOMER_FORM, SERVICE_OPTIONS } from "@/lib/customer-model";
 const contactInfo = [
   { icon: Phone, label: "Telefone", value: "+351 926 422 959", href: "tel:+351926422959" },
   { icon: Mail, label: "Email", value: "geral@caixilhoaqui.pt", href: "mailto:geral@caixilhoaqui.pt" },
-  { icon: MapPin, label: "Área de atuação", value: "Lisboa e arredores", href: null },
+  { icon: MapPin, label: "Área de atuação", value: "Baixa da banheira e arredores", href: null },
   { icon: Clock, label: "Horário", value: "Seg–Sex: 8h–18h", href: null },
 ];
 

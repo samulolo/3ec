@@ -1,3 +1,10 @@
 {
-  "/page": "app/page.js"
+  "/api/contacts/route": "app/api/contacts/route.js",
+  "/favicon.ico/route": "app/favicon.ico/route.js",
+  "/icon.svg/route": "app/icon.svg/route.js",
+  "/page": "app/page.js",
+  "/dashboard/clientes/page": "app/dashboard/clientes/page.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/dashboard/pedidos/page": "app/dashboard/pedidos/page.js",
+  "/dashboard/fornecedores/page": "app/dashboard/fornecedores/page.js"
 }
