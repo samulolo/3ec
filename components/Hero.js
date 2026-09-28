@@ -16,7 +16,7 @@ export default function Hero() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "linear-gradient(90deg, rgba(4,11,58,0.92) 0%, rgba(7,18,90,0.78) 50%, rgba(7,18,90,0.35) 100%), url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1800&q=82')",
+              "linear-gradient(90deg, rgba(15,23,42,0.88) 0%, rgba(15,23,42,0.72) 46%, rgba(15,23,42,0.36) 100%), url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1800&q=82')",
           }}
         />
         <div className="relative mx-auto max-w-7xl px-4 pb-40 pt-20 sm:px-6 md:pb-44 md:pt-28 lg:px-8">
