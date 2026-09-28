@@ -128,7 +128,7 @@ export default function Navbar() {
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className={`absolute inset-y-0 right-0 flex w-full max-w-sm flex-col bg-white shadow-2xl transition-transform duration-300 ease-out ${menuOpen ? "translate-x-0" : "translate-x-full"}`}
+          className={`absolute inset-y-0 right-0 flex w-full flex-col bg-white sm:max-w-sm sm:shadow-2xl transition-transform duration-300 ease-out ${menuOpen ? "translate-x-0" : "translate-x-full"}`}
         >
           <div className="flex h-20 shrink-0 items-center justify-between border-b border-slate-200 px-5">
             <Image src="/logo-horizontal.svg" alt="Caixilhoaqui" width={180} height={36} className="h-9 w-auto" />
