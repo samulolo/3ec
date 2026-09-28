@@ -1,14 +1,36 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Clock, Facebook, Instagram, Linkedin, Mail, MapPin, Menu, Phone, X } from "lucide-react";
+import { ArrowRight, ChevronRight, Clock, Facebook, Instagram, Linkedin, Mail, MapPin, Menu, Phone, X } from "lucide-react";
 import { NAV_LINKS, SITE } from "@/lib/site";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const closeRef = useRef(null);
+  const toggleRef = useRef(null);
+  const close = useCallback(() => setMenuOpen(false), []);
+
+  // Menu aberto: bloqueia o scroll da página, fecha com Esc e ao passar para ecrã grande
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onMq = (e) => e.matches && setMenuOpen(false);
+    document.addEventListener("keydown", onKey);
+    mq.addEventListener("change", onMq);
+    return () => {
+      document.body.style.overflow = prev;
+      document.removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", onMq);
+      toggleRef.current?.focus();
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -48,9 +70,9 @@ export default function Navbar() {
 
       {/* Navegação principal */}
       <div className={`border-b border-slate-200 bg-white transition-shadow ${scrolled ? "shadow-sm" : ""}`}>
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 md:h-20 lg:px-8">
           <Link href="/" className="flex items-center" aria-label="Caixilhoaqui — início">
-            <Image src="/logo-horizontal.svg" alt="Caixilhoaqui" width={220} height={44} priority className="h-10 w-auto" />
+            <Image src="/logo-horizontal.svg" alt="Caixilhoaqui" width={220} height={44} priority className="h-8 w-auto md:h-10" />
           </Link>
 
           <nav className="hidden items-center lg:flex">
@@ -72,40 +94,110 @@ export default function Navbar() {
             >
               Pedir orçamento
             </a>
+            <a href={SITE.phoneHref} className="flex h-11 w-11 items-center justify-center border border-slate-200 text-slate-800 md:hidden" aria-label={`Ligar ${SITE.phone}`}>
+              <Phone size={18} />
+            </a>
             <button
+              ref={toggleRef}
               type="button"
-              onClick={() => setMenuOpen((v) => !v)}
-              className="p-2 text-slate-800 lg:hidden"
-              aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+              onClick={() => setMenuOpen(true)}
+              className="flex h-11 items-center gap-2 bg-brand-800 px-3 font-heading text-xs font-semibold uppercase tracking-[0.12em] text-white lg:hidden"
+              aria-label="Abrir menu"
               aria-expanded={menuOpen}
+              aria-controls="menu-movel"
             >
-              {menuOpen ? <X size={24} /> : <Menu size={24} />}
+              <Menu size={20} />
+              <span className="hidden sm:inline">Menu</span>
             </button>
           </div>
         </div>
 
-        {menuOpen && (
-          <nav className="border-t border-slate-100 bg-white lg:hidden">
-            <div className="mx-auto flex max-w-7xl flex-col px-4 py-3 sm:px-6">
-              {NAV_LINKS.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="border-b border-slate-100 py-3.5 font-heading text-sm font-medium uppercase tracking-[0.12em] text-slate-800 last:border-0"
-                >
-                  {l.label}
-                </a>
-              ))}
-              <a href={SITE.phoneHref} className="mt-3 flex items-center gap-2 py-2 text-sm font-medium text-slate-700">
-                <Phone size={16} /> {SITE.phone}
+      </div>
+
+      {/* Menu móvel (gaveta lateral) */}
+      <div
+        className={`fixed inset-0 z-[60] lg:hidden ${menuOpen ? "" : "pointer-events-none"}`}
+        aria-hidden={!menuOpen}
+      >
+        <div
+          onClick={close}
+          className={`absolute inset-0 bg-brand-950/60 transition-opacity duration-300 ${menuOpen ? "opacity-100" : "opacity-0"}`}
+        />
+        <aside
+          id="menu-movel"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          className={`absolute inset-y-0 right-0 flex w-full max-w-sm flex-col bg-white shadow-2xl transition-transform duration-300 ease-out ${menuOpen ? "translate-x-0" : "translate-x-full"}`}
+        >
+          <div className="flex h-20 shrink-0 items-center justify-between border-b border-slate-200 px-5">
+            <Image src="/logo-horizontal.svg" alt="Caixilhoaqui" width={180} height={36} className="h-9 w-auto" />
+            <button
+              ref={closeRef}
+              type="button"
+              onClick={close}
+              className="-mr-2 flex h-11 w-11 items-center justify-center text-slate-700 hover:bg-slate-100"
+              aria-label="Fechar menu"
+            >
+              <X size={24} />
+            </button>
+          </div>
+
+          <nav className="flex-1 overflow-y-auto px-5 py-2">
+            {NAV_LINKS.map((l, i) => (
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={close}
+                tabIndex={menuOpen ? 0 : -1}
+                className="group flex items-center justify-between border-b border-slate-100 py-4"
+              >
+                <span className="flex items-baseline gap-4">
+                  <span className="font-heading text-xs font-semibold text-slate-300">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-heading text-lg font-semibold text-slate-900 group-hover:text-brand-700">{l.label}</span>
+                </span>
+                <ChevronRight size={18} className="text-slate-300 transition-transform group-hover:translate-x-1 group-hover:text-brand-700" />
               </a>
-              <a href="#contacto" onClick={() => setMenuOpen(false)} className="mt-2 bg-brand-800 py-3.5 text-center font-heading text-sm font-semibold uppercase tracking-[0.12em] text-white">
-                Pedir orçamento
+            ))}
+
+            <div className="mt-6 space-y-3 text-sm text-slate-600">
+              <a href={SITE.phoneHref} tabIndex={menuOpen ? 0 : -1} className="flex items-center gap-3 py-1 font-medium text-slate-900">
+                <span className="flex h-10 w-10 items-center justify-center bg-slate-100"><Phone size={17} /></span>
+                {SITE.phone}
               </a>
+              <a href={`mailto:${SITE.email}`} tabIndex={menuOpen ? 0 : -1} className="flex items-center gap-3 py-1">
+                <span className="flex h-10 w-10 items-center justify-center bg-slate-100"><Mail size={17} /></span>
+                {SITE.email}
+              </a>
+              <p className="flex items-center gap-3 py-1">
+                <span className="flex h-10 w-10 items-center justify-center bg-slate-100"><Clock size={17} /></span>
+                {SITE.hours}
+              </p>
             </div>
           </nav>
-        )}
+
+          <div className="shrink-0 space-y-4 border-t border-slate-200 p-5">
+            <a
+              href="#contacto"
+              onClick={close}
+              tabIndex={menuOpen ? 0 : -1}
+              className="flex items-center justify-center gap-2 bg-brand-800 py-4 font-heading text-sm font-semibold uppercase tracking-[0.12em] text-white hover:bg-brand-900"
+            >
+              Pedir orçamento <ArrowRight size={16} />
+            </a>
+            <div className="flex items-center justify-center gap-3">
+              {[
+                { icon: Facebook, href: SITE.socials.facebook, label: "Facebook" },
+                { icon: Instagram, href: SITE.socials.instagram, label: "Instagram" },
+                { icon: Linkedin, href: SITE.socials.linkedin, label: "LinkedIn" },
+              ].map(({ icon: Icon, href, label }) => (
+                <a key={label} href={href} aria-label={label} tabIndex={menuOpen ? 0 : -1} className="flex h-10 w-10 items-center justify-center border border-slate-200 text-slate-600 hover:border-slate-400 hover:text-slate-900">
+                  <Icon size={16} />
+                </a>
+              ))}
+            </div>
+          </div>
+        </aside>
       </div>
     </header>
   );
