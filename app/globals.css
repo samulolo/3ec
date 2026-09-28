@@ -23,6 +23,18 @@
   .btn-outline-white {
     @apply inline-flex items-center gap-2 rounded-md border border-white/50 bg-transparent px-6 py-3 text-sm font-medium text-white transition-colors duration-200 hover:bg-white/10;
   }
+  .eyebrow {
+    @apply flex items-center gap-3 font-heading text-xs font-semibold uppercase tracking-[0.22em] text-brand-700 before:h-[3px] before:w-8 before:bg-current before:content-[''];
+  }
+  .btn-brand {
+    @apply inline-flex items-center justify-center gap-2 bg-brand-800 px-8 py-4 font-heading text-[13px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-brand-900;
+  }
+  .btn-brand-outline {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-brand-800 px-7 py-3.5 font-heading text-[13px] font-semibold uppercase tracking-[0.12em] text-brand-800 transition-colors hover:bg-brand-800 hover:text-white;
+  }
+  .footer-title {
+    @apply font-heading text-sm font-semibold uppercase tracking-[0.16em] text-white;
+  }
   .section-title {
     @apply font-heading text-3xl font-semibold tracking-normal text-slate-900 md:text-4xl;
   }

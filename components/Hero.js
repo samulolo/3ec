@@ -1,72 +1,71 @@
-import { ArrowRight, CalendarCheck, Clock, Phone, ShieldCheck } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
+import { SITE } from "@/lib/site";
 
-const badges = [
-  { icon: ShieldCheck, text: "Intervenções com garantia" },
-  { icon: CalendarCheck, text: "Visita técnica agendada" },
-  { icon: Clock, text: "Resposta em 24h úteis" },
+const highlights = [
+  { value: "24h", label: "Resposta a pedidos de orçamento" },
+  { value: "Visita", label: "Avaliação e medição no local, sem compromisso" },
+  { value: "Garantia", label: "Em todos os trabalhos executados" },
+  { value: "Local", label: SITE.area },
 ];
 
 export default function Hero() {
   return (
-    <section className="relative min-h-[100vh] overflow-hidden bg-slate-950">
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{
-          backgroundImage:
-            "linear-gradient(90deg, rgba(15,23,42,0.88) 0%, rgba(15,23,42,0.72) 46%, rgba(15,23,42,0.36) 100%), url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1800&q=82')",
-        }}
-      />
-
-      <div className="relative mx-auto flex min-h-[88vh] max-w-7xl items-center px-4 pb-14 pt-28 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
-          <p className="mb-5 font-heading text-sm font-medium uppercase tracking-[0.18em] text-slate-200">
-            Caixilhoaqui
-          </p>
-
-          <h1 className="mb-6 font-heading text-4xl font-semibold leading-tight text-white sm:text-5xl md:text-6xl">
-            Soluções em alumínio, PVC, vidro e estores.
-          </h1>
-
-          <p className="mb-8 max-w-2xl text-base leading-8 text-slate-200 md:text-lg">
-            Montagem, manutenção e reparação com acompanhamento técnico, orçamento claro
-            e execução cuidada para habitação, comércio e condomínios.
-          </p>
-
-          <div className="mb-10 flex flex-col gap-3 sm:flex-row">
-            <a href="#contacto" className="inline-flex items-center justify-center gap-2 rounded-md bg-white px-7 py-3.5 text-sm font-medium text-slate-900 transition-colors hover:bg-slate-100">
-              Pedir orçamento
-              <ArrowRight size={17} />
-            </a>
-            <a
-              href="tel:+351926422959"
-              className="inline-flex items-center justify-center gap-2 rounded-md border border-white/40 px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
-            >
-              <Phone size={17} />
-              +351 926 422 959
-            </a>
-          </div>
-
-          <div className="grid max-w-3xl gap-px border-y border-white/20 sm:grid-cols-3">
-            {badges.map(({ icon: Icon, text }) => (
-              <div key={text} className="flex items-center gap-3 py-4 text-sm text-slate-100 sm:px-4 first:sm:pl-0">
-                <Icon size={17} className="flex-shrink-0 text-slate-200" />
-                <span>{text}</span>
-              </div>
-            ))}
+    <section className="relative">
+      <div className="relative overflow-hidden bg-brand-950">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage:
+              "linear-gradient(90deg, rgba(4,11,58,0.92) 0%, rgba(7,18,90,0.78) 50%, rgba(7,18,90,0.35) 100%), url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1800&q=82')",
+          }}
+        />
+        <div className="relative mx-auto max-w-7xl px-4 pb-40 pt-20 sm:px-6 md:pb-44 md:pt-28 lg:px-8">
+          <div className="max-w-3xl">
+            <div className="mb-6 flex items-center gap-3">
+              <span className="h-[3px] w-10 bg-white" />
+              <p className="font-heading text-xs font-semibold uppercase tracking-[0.24em] text-brand-100">
+                {SITE.tagline}
+              </p>
+            </div>
+            <h1 className="font-heading text-4xl font-semibold leading-[1.1] text-white sm:text-5xl lg:text-6xl">
+              Caixilharia, vidro e estores com rigor profissional.
+            </h1>
+            <p className="mt-6 max-w-2xl text-base leading-8 text-brand-100 md:text-lg">
+              Fornecemos, montamos e fazemos manutenção de soluções em alumínio e PVC para habitação,
+              comércio e condomínios — com acompanhamento técnico do primeiro contacto à conclusão da obra.
+            </p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <a
+                href="#contacto"
+                className="inline-flex items-center justify-center gap-3 bg-white px-8 py-4 font-heading text-[13px] font-semibold uppercase tracking-[0.12em] text-brand-900 transition-colors hover:bg-brand-50"
+              >
+                Pedir orçamento <ArrowRight size={17} />
+              </a>
+              <a
+                href={SITE.phoneHref}
+                className="inline-flex items-center justify-center gap-3 border border-white/40 px-8 py-4 font-heading text-[13px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-white/10"
+              >
+                <Phone size={16} /> {SITE.phone}
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* <div className="absolute inset-x-0 bottom-0 hidden border-t border-white/15 bg-slate-950/35 backdrop-blur-sm lg:block">
-        <div className="mx-auto grid max-w-7xl grid-cols-3 divide-x divide-white/15 px-4 sm:px-6 lg:px-8">
-          {["Vidros", "Caixilharia", "Estores"].map((item) => (
-            <div key={item} className="py-5">
-              <p className="font-heading text-sm font-medium text-white">{item}</p>
-              <p className="mt-1 text-sm text-slate-300">Avaliação e orçamento por marcação</p>
+      {/* Faixa de destaques sobreposta */}
+      <div className="relative z-10 mx-auto -mt-24 max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 border border-slate-200 bg-white shadow-xl shadow-brand-950/10 lg:grid-cols-4">
+          {highlights.map((h, i) => (
+            <div
+              key={h.label}
+              className={`p-6 md:p-8 ${i % 2 === 1 ? "border-l border-slate-200" : ""} ${i >= 2 ? "border-t border-slate-200 lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}
+            >
+              <p className="font-heading text-2xl font-semibold text-brand-800 md:text-3xl">{h.value}</p>
+              <p className="mt-2 text-sm leading-6 text-slate-500">{h.label}</p>
             </div>
           ))}
         </div>
-      </div> */}
+      </div>
     </section>
   );
 }

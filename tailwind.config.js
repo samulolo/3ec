@@ -8,6 +8,20 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // Azul-marinho do logótipo (#0B1A72 = brand-800)
+        brand: {
+          50: "#eef1fb",
+          100: "#dde3f6",
+          200: "#bcc7ee",
+          300: "#8f9fe0",
+          400: "#5b70cc",
+          500: "#3549b5",
+          600: "#22349a",
+          700: "#172782",
+          800: "#0B1A72",
+          900: "#07125A",
+          950: "#040b3a",
+        },
         primary: {
           50:  "#eff6ff",
           100: "#dbeafe",

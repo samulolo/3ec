@@ -1,94 +1,91 @@
 import Image from "next/image";
-import { CheckCircle2, SlidersHorizontal, Square, Wrench } from "lucide-react";
+import { ArrowRight, Hammer, Square, Umbrella } from "lucide-react";
 
 const services = [
   {
-    icon: Wrench,
-    title: "Montagem e manutenção de estruturas",
+    title: "Janelas",
     subtitle: "Alumínio e PVC",
     image: "/services/janela-card.png",
-    description:
-      "Montagem, inspeção, afinação e manutenção preventiva ou corretiva de estruturas em alumínio e PVC para melhorar isolamento, durabilidade e funcionamento.",
-    features: ["Janelas e portas", "Fachadas e caixilharia", "Estruturas em PVC", "Afinações e isolamento"],
+    description: "Janelas de batente, oscilobatentes e de correr, com vidro duplo e corte térmico para melhor isolamento.",
   },
   {
-    icon: Square,
-    title: "Substituição de vidro",
-    subtitle: "Vidro",
+    title: "Portas",
+    subtitle: "Interiores e exteriores",
     image: "/services/porta-card.jpg",
-    description:
-      "Substituição de vidros partidos ou degradados com vidros simples, duplos ou laminados. Trabalho rápido, limpo e com garantia.",
-    features: ["Vidro simples e duplo", "Vidro laminado e temperado", "Espelhos", "Vidro decorativo"],
+    description: "Portas de entrada, de varanda e técnicas em alumínio, com painel ou vidro e ferragens de segurança.",
   },
   {
-    icon: SlidersHorizontal,
     title: "Estores",
     subtitle: "Montagem e reparação",
     image: "/services/estores-card.png",
-    description:
-      "Montagem de estores novos e reparação de estores existentes, incluindo enroladores, fitas, molas e lâminas danificadas.",
-    features: ["Estores de rolo", "Venezianas", "Estores de lâminas", "Fitas, molas e enroladores"],
+    description: "Estores de rolo e de lâminas, manuais ou motorizados. Reparação de fitas, molas, enroladores e lâminas.",
+  },
+  {
+    title: "Substituição de vidro",
+    subtitle: "Vidro simples, duplo e laminado",
+    icon: Square,
+    description: "Substituição de vidros partidos ou degradados, espelhos e vidro decorativo, com trabalho rápido e limpo.",
+  },
+  {
+    title: "Manutenção e afinação",
+    subtitle: "Caixilharia existente",
+    icon: Hammer,
+    description: "Afinação de caixilharia, substituição de vedantes e ferragens, e correção de infiltrações em janelas e portas.",
+  },
+  {
+    title: "Toldos",
+    subtitle: "Montagem",
+    icon: Umbrella,
+    description: "Montagem de toldos para varandas, esplanadas e montras, com estrutura em alumínio e lona à medida.",
   },
 ];
 
 export default function Services() {
   return (
-    <section id="servicos" className="bg-white py-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <span className="mb-4 inline-block font-heading text-xs font-medium uppercase tracking-[0.18em] text-slate-500">
-            Os nossos serviços
-          </span>
-          <h2 className="section-title">
-            Alumínio, PVC, vidro e estores<br className="hidden sm:block" /> com execução cuidada
-          </h2>
-          <p className="section-subtitle">
-            Foco nos serviços essenciais da Caixilhoaqui, com resposta clara, orçamento objetivo
-            e acabamento profissional em cada intervenção.
-          </p>
+    <section id="servicos" className="scroll-mt-28 bg-slate-50 py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <p className="eyebrow">Serviços</p>
+            <h2 className="section-title mt-4">Soluções completas em caixilharia</h2>
+            <p className="mt-4 leading-7 text-slate-600">
+              Da medição à montagem, tratamos de todo o processo — para obras novas, remodelações e reparações.
+            </p>
+          </div>
+          <a href="#contacto" className="btn-brand-outline w-fit">Pedir orçamento</a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {services.map((service) => {
-            const Icon = service.icon;
+        <div className="grid gap-px border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((s, i) => {
+            const Icon = s.icon;
             return (
-              <article
-                key={service.title}
-                className="group overflow-hidden rounded-md border border-slate-200 bg-white transition-colors duration-300 hover:border-slate-300"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
-                  <Image
-                    src={service.image}
-                    alt={service.title}
-                    fill
-                    unoptimized
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent opacity-70" />
-                  <div className="absolute bottom-4 left-4 flex h-10 w-10 items-center justify-center rounded-md bg-white/95">
-                    <Icon size={20} className="text-slate-800" />
-                  </div>
+              <article key={s.title} className="group flex flex-col bg-white">
+                <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-white">
+                  {s.image ? (
+                    <Image
+                      src={s.image}
+                      alt={s.title}
+                      fill
+                      unoptimized
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      className="object-contain p-8 transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center bg-brand-50">
+                      <Icon size={72} strokeWidth={1} className="text-brand-800 transition-transform duration-500 group-hover:scale-110" />
+                    </div>
+                  )}
+                  <span className="absolute left-0 top-0 bg-brand-800 px-3 py-1.5 font-heading text-xs font-semibold text-white">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                 </div>
-
-                <div className="p-6">
-                  <div className="mb-5">
-                    <p className="text-xs font-medium uppercase tracking-[0.16em] text-slate-400">
-                      {service.subtitle}
-                    </p>
-                    <h3 className="mt-1 font-heading text-xl font-semibold text-slate-900">{service.title}</h3>
-                  </div>
-
-                  <p className="text-slate-500 leading-relaxed mb-5">{service.description}</p>
-
-                  <ul className="space-y-2">
-                    {service.features.map((feature) => (
-                      <li key={feature} className="flex items-center gap-2 text-sm text-slate-600">
-                        <CheckCircle2 size={15} className="flex-shrink-0 text-slate-400" />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
+                <div className="flex flex-1 flex-col border-t border-slate-100 p-7">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-600">{s.subtitle}</p>
+                  <h3 className="mt-2 font-heading text-xl font-semibold text-slate-900">{s.title}</h3>
+                  <p className="mt-3 flex-1 text-sm leading-6 text-slate-600">{s.description}</p>
+                  <a href="#contacto" className="mt-6 inline-flex items-center gap-2 font-heading text-xs font-semibold uppercase tracking-[0.14em] text-brand-800 group-hover:gap-3">
+                    Pedir orçamento <ArrowRight size={14} className="transition-all" />
+                  </a>
                 </div>
               </article>
             );

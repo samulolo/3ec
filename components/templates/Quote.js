@@ -23,7 +23,7 @@ export default function QuoteTemplate({ client_name, quote = null, settings = {}
   const nome = escapeHtml(client_name);
   const company = escapeHtml(settings.company_name || "Caixilhoaqui");
   const tagline = escapeHtml(settings.tagline || "Alumínio, Vidro e Estores");
-  const phone = escapeHtml(settings.phone || "+351 926 422 959");
+  const phone = escapeHtml(settings.phone || "+351 922 245 834");
   const email = escapeHtml(settings.email || "geral@caixilhoaqui.pt");
   const nif = settings.nif ? ` &middot; NIF: ${escapeHtml(settings.nif)}` : "";
   const custom = message

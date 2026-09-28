@@ -1,124 +1,112 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X, Phone } from "lucide-react";
-
-const navLinks = [
-  { label: "Serviços", href: "#servicos" },
-  { label: "Portfólio", href: "#portfolio" },
-  { label: "Sobre nós", href: "#sobre" },
-  { label: "Contacto", href: "#contacto" },
-];
+import { Clock, Facebook, Instagram, Linkedin, Mail, MapPin, Menu, Phone, X } from "lucide-react";
+import { NAV_LINKS, SITE } from "@/lib/site";
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "border-b border-slate-200 bg-white/95 backdrop-blur-sm"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
-          <Link href="/" className="group flex items-center">
-            <Image
-              src={scrolled ? "/logo-horizontal.svg" : "/logo-horizontal-white.svg"}
-              alt="Caixilhoaqui"
-              width={200}
-              height={40}
-              priority
-              className="h-9 w-auto object-contain transition-opacity duration-200"
-            />
-          </Link>
-
-          {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                className={`text-sm font-medium transition-colors ${
-                  scrolled ? "text-slate-600 hover:text-slate-950" : "text-white/90 hover:text-white"
-                }`}
-              >
-                {l.label}
-              </a>
-            ))}
-          </nav>
-
-          {/* CTA + mobile toggle */}
-          <div className="flex items-center gap-3">
-            <a
-              href="tel:+351926422959"
-              className={`hidden md:flex items-center gap-2 text-sm font-semibold transition-colors ${
-                scrolled ? "text-slate-700 hover:text-slate-950" : "text-white hover:text-slate-200"
-              }`}
-            >
-              <Phone size={15} />
-              +351 926 422 959
+    <header className="sticky top-0 z-50">
+      {/* Barra superior */}
+      <div className={`hidden bg-brand-900 text-brand-100 transition-all duration-300 md:block ${scrolled ? "h-0 overflow-hidden" : "h-10"}`}>
+        <div className="mx-auto flex h-10 max-w-7xl items-center justify-between px-4 text-xs sm:px-6 lg:px-8">
+          <div className="flex items-center gap-6">
+            <a href={SITE.phoneHref} className="flex items-center gap-2 hover:text-white">
+              <Phone size={13} /> {SITE.phone}
             </a>
-            <a
-              href="#contacto"
-              className={`hidden rounded-md px-5 py-2.5 text-sm font-medium transition-colors md:block ${
-                scrolled
-                  ? "bg-slate-900 text-white hover:bg-slate-700"
-                  : "bg-white text-slate-900 hover:bg-slate-100"
-              }`}
-            >
-              Pedir orçamento
+            <a href={`mailto:${SITE.email}`} className="flex items-center gap-2 hover:text-white">
+              <Mail size={13} /> {SITE.email}
             </a>
-            <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              className={`md:hidden p-2 rounded-lg transition-colors ${
-                scrolled ? "text-slate-700 hover:bg-slate-100" : "text-white hover:bg-white/10"
-              }`}
-              aria-label="Menu"
-            >
-              {menuOpen ? <X size={22} /> : <Menu size={22} />}
-            </button>
+            <span className="hidden items-center gap-2 lg:flex">
+              <MapPin size={13} /> {SITE.area}
+            </span>
+          </div>
+          <div className="flex items-center gap-5">
+            <span className="flex items-center gap-2">
+              <Clock size={13} /> {SITE.hours}
+            </span>
+            <div className="flex items-center gap-3 border-l border-white/15 pl-5">
+              <a href={SITE.socials.facebook} aria-label="Facebook" className="hover:text-white"><Facebook size={14} /></a>
+              <a href={SITE.socials.instagram} aria-label="Instagram" className="hover:text-white"><Instagram size={14} /></a>
+              <a href={SITE.socials.linkedin} aria-label="LinkedIn" className="hover:text-white"><Linkedin size={14} /></a>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div className="md:hidden bg-white border-t border-slate-100 shadow-lg">
-          <nav className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1">
-            {navLinks.map((l) => (
+      {/* Navegação principal */}
+      <div className={`border-b border-slate-200 bg-white transition-shadow ${scrolled ? "shadow-sm" : ""}`}>
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <Link href="/" className="flex items-center" aria-label="Caixilhoaqui — início">
+            <Image src="/logo-horizontal.svg" alt="Caixilhoaqui" width={220} height={44} priority className="h-10 w-auto" />
+          </Link>
+
+          <nav className="hidden items-center lg:flex">
+            {NAV_LINKS.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                onClick={() => setMenuOpen(false)}
-                className="text-slate-700 font-medium px-3 py-3 rounded-lg hover:bg-slate-50 transition-colors"
+                className="relative px-4 py-2 font-heading text-[13px] font-medium uppercase tracking-[0.12em] text-slate-700 transition-colors after:absolute after:inset-x-4 after:-bottom-[26px] after:h-[3px] after:scale-x-0 after:bg-brand-800 after:transition-transform hover:text-brand-800 hover:after:scale-x-100"
               >
                 {l.label}
               </a>
             ))}
-            <div className="pt-3 border-t border-slate-100 mt-1 flex flex-col gap-2">
-              <a href="tel:+351926422959" className="flex items-center gap-2 px-3 py-2 font-medium text-slate-800">
-                <Phone size={16} />
-                +351 926 422 959
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <a
+              href="#contacto"
+              className="hidden bg-brand-800 px-6 py-3 font-heading text-[13px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-brand-900 md:inline-flex"
+            >
+              Pedir orçamento
+            </a>
+            <button
+              type="button"
+              onClick={() => setMenuOpen((v) => !v)}
+              className="p-2 text-slate-800 lg:hidden"
+              aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+              aria-expanded={menuOpen}
+            >
+              {menuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
+        </div>
+
+        {menuOpen && (
+          <nav className="border-t border-slate-100 bg-white lg:hidden">
+            <div className="mx-auto flex max-w-7xl flex-col px-4 py-3 sm:px-6">
+              {NAV_LINKS.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="border-b border-slate-100 py-3.5 font-heading text-sm font-medium uppercase tracking-[0.12em] text-slate-800 last:border-0"
+                >
+                  {l.label}
+                </a>
+              ))}
+              <a href={SITE.phoneHref} className="mt-3 flex items-center gap-2 py-2 text-sm font-medium text-slate-700">
+                <Phone size={16} /> {SITE.phone}
               </a>
-              <a href="#contacto" onClick={() => setMenuOpen(false)} className="btn-primary justify-center">
+              <a href="#contacto" onClick={() => setMenuOpen(false)} className="mt-2 bg-brand-800 py-3.5 text-center font-heading text-sm font-semibold uppercase tracking-[0.12em] text-white">
                 Pedir orçamento
               </a>
             </div>
           </nav>
-        </div>
-      )}
+        )}
+      </div>
     </header>
   );
 }

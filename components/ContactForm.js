@@ -3,12 +3,13 @@
 import { useState } from "react";
 import { Send, CheckCircle, AlertCircle, Phone, Mail, MapPin, Clock } from "lucide-react";
 import { EMPTY_CUSTOMER_FORM, SERVICE_OPTIONS } from "@/lib/customer-model";
+import { SITE } from "@/lib/site";
 
 const contactInfo = [
-  { icon: Phone, label: "Telefone", value: "+351 926 422 959", href: "tel:+351926422959" },
-  { icon: Mail, label: "Email", value: "geral@caixilhoaqui.pt", href: "mailto:geral@caixilhoaqui.pt" },
-  { icon: MapPin, label: "Área de atuação", value: "Baixa da banheira e arredores", href: null },
-  { icon: Clock, label: "Horário", value: "Seg–Sex: 8h–18h", href: null },
+  { icon: Phone, label: "Telefone", value: SITE.phone, href: SITE.phoneHref },
+  { icon: Mail, label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
+  { icon: MapPin, label: "Área de atuação", value: SITE.area, href: null },
+  { icon: Clock, label: "Horário", value: SITE.hours, href: null },
 ];
 
 export default function ContactForm() {
@@ -37,44 +38,38 @@ export default function ContactForm() {
   };
 
   return (
-    <section id="contacto" className="py-24 bg-slate-50">
+    <section id="contacto" className="scroll-mt-28 bg-white py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="mb-14 text-center">
-          <span className="mb-4 inline-block font-heading text-xs font-medium uppercase tracking-[0.18em] text-slate-500">
-            Contacto
-          </span>
-          <h2 className="section-title">Peça o seu orçamento</h2>
-          <p className="section-subtitle">
-            Preencha o formulário e entraremos em contacto em menos de 24 horas.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12">
+        <div className="grid grid-cols-1 border border-slate-200 lg:grid-cols-5">
           {/* Contact info */}
-          <div className="lg:col-span-2 space-y-4">
-            {contactInfo.map(({ icon: Icon, label, value, href }) => (
-              <div key={label} className="card flex items-start gap-4">
-                <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-md bg-slate-100">
-                  <Icon size={18} className="text-slate-700" />
-                </div>
-                <div>
-                  <p className="mb-0.5 text-xs font-medium uppercase tracking-[0.16em] text-slate-400">{label}</p>
-                  {href ? (
-                    <a href={href} className="font-medium text-slate-700 transition-colors hover:text-slate-950">
-                      {value}
-                    </a>
-                  ) : (
-                    <p className="font-medium text-slate-700">{value}</p>
-                  )}
-                </div>
-              </div>
-            ))}
+          <div className="bg-brand-900 p-8 text-white md:p-10 lg:col-span-2">
+            <p className="eyebrow text-brand-200">Contactos</p>
+            <h2 className="mt-4 font-heading text-3xl font-semibold">Peça o seu orçamento</h2>
+            <p className="mt-4 leading-7 text-brand-100">
+              Preencha o formulário ou contacte-nos diretamente. Respondemos em menos de 24 horas úteis.
+            </p>
+            <ul className="mt-10 space-y-6">
+              {contactInfo.map(({ icon: Icon, label, value, href }) => (
+                <li key={label} className="flex items-start gap-4">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-white/20">
+                    <Icon size={18} className="text-brand-100" />
+                  </span>
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-200">{label}</p>
+                    {href ? (
+                      <a href={href} className="font-medium text-white hover:underline">{value}</a>
+                    ) : (
+                      <p className="font-medium text-white">{value}</p>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Form */}
           <div className="lg:col-span-3">
-            <div className="card">
+            <div className="p-8 md:p-10">
               {status === "success" ? (
                 <div className="text-center py-10">
                   <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
@@ -84,7 +79,7 @@ export default function ContactForm() {
                   <p className="text-slate-500 mb-6">
                     Obrigado pelo contacto. Entraremos em contacto em breve.
                   </p>
-                  <button onClick={() => setStatus("idle")} className="btn-secondary">
+                  <button onClick={() => setStatus("idle")} className="btn-brand-outline">
                     Enviar outra mensagem
                   </button>
                 </div>
@@ -112,7 +107,7 @@ export default function ContactForm() {
                         type="tel"
                         value={form.phone}
                         onChange={handleChange}
-                        placeholder="+351 926 422 959"
+                        placeholder="9xx xxx xxx"
                         className="input-field"
                       />
                     </div>
@@ -172,7 +167,7 @@ export default function ContactForm() {
                   <button
                     type="submit"
                     disabled={status === "loading"}
-                    className="btn-primary w-full justify-center py-4 disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="btn-brand w-full disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {status === "loading" ? (
                       <>

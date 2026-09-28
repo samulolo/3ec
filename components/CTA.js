@@ -1,36 +1,23 @@
-'use client'
-
 import { ArrowRight, Phone } from "lucide-react";
-
+import { SITE } from "@/lib/site";
 
 export default function CTA() {
   return (
-    <section className="bg-slate-900 py-20">
-      <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-        <h2 className="mb-4 font-heading text-3xl font-semibold text-white md:text-4xl">
-          Precisa de um orçamento?
-        </h2>
-        <p className="mx-auto mb-8 max-w-xl text-base leading-7 text-slate-300">
-          Entre em contacto connosco hoje mesmo. Respondemos em menos de 24 horas
-          e deslocamo-nos para avaliação sem compromisso.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="#contacto" className="inline-flex items-center justify-center gap-2 rounded-md bg-white px-8 py-4 text-sm font-medium text-slate-900 transition-colors hover:bg-slate-100">
-            Enviar mensagem
-            <ArrowRight size={18} />
-          </a>
-          <a
-            href="tel:+351926422959"
-            className="inline-flex items-center justify-center gap-2 rounded-md border border-white/30 px-8 py-4 text-sm font-medium text-white transition-colors hover:bg-white/10"
-          >
-            <Phone size={18} />
-            Ligar agora
-          </a>
-
+    <section className="bg-brand-800">
+      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-4 py-14 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+        <div>
+          <h2 className="font-heading text-2xl font-semibold text-white md:text-3xl">Tem uma obra ou reparação em vista?</h2>
+          <p className="mt-2 text-brand-100">Peça já o seu orçamento — respondemos em 24h úteis.</p>
         </div>
-        
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <a href="#contacto" className="inline-flex items-center justify-center gap-3 bg-white px-8 py-4 font-heading text-[13px] font-semibold uppercase tracking-[0.12em] text-brand-900 hover:bg-brand-50">
+            Pedir orçamento <ArrowRight size={16} />
+          </a>
+          <a href={SITE.phoneHref} className="inline-flex items-center justify-center gap-3 border border-white/40 px-8 py-4 font-heading text-[13px] font-semibold uppercase tracking-[0.12em] text-white hover:bg-white/10">
+            <Phone size={16} /> Ligar agora
+          </a>
+        </div>
       </div>
     </section>
-
   );
 }

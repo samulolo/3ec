@@ -43,7 +43,7 @@ CREATE TABLE IF NOT EXISTS settings (
   address             TEXT,
   postal_code         TEXT,
   city                TEXT,
-  phone               TEXT DEFAULT '+351 926 422 959',
+  phone               TEXT DEFAULT '+351 922 245 834',
   email               TEXT DEFAULT 'geral@caixilhoaqui.pt',
   website             TEXT,
   iban                TEXT,
