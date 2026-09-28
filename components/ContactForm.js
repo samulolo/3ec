@@ -8,7 +8,18 @@ import { SITE } from "@/lib/site";
 const contactInfo = [
   { icon: MapPin, label: "Área de atuação", value: SITE.area, href: null },
   { icon: Phone, label: "Telefone", value: SITE.phone, href: SITE.phoneHref },
-  { icon: Mail, label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
+  {
+    icon: Mail,
+    label: "Email",
+    // <wbr> permite quebrar a linha depois do @ em ecrãs estreitos
+    value: (
+      <>
+        {SITE.email.split("@")[0]}@<wbr />
+        {SITE.email.split("@")[1]}
+      </>
+    ),
+    href: `mailto:${SITE.email}`,
+  },
   { icon: Clock, label: "Horário", value: SITE.hours, href: null },
 ];
 
@@ -79,25 +90,25 @@ export default function ContactForm() {
         </div>
 
         {/* Cartões de contacto */}
-        <ul className="mt-12 grid gap-4 sm:mt-16 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+        <ul className="mt-12 grid grid-cols-2 gap-3 sm:mt-16 sm:gap-5 lg:grid-cols-4">
           {contactInfo.map(({ icon: Icon, label, value, href }) => {
             const body = (
               <>
-                <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-sky-300/60 transition-colors group-hover:border-sky-300 group-hover:bg-sky-300/10">
-                  <Icon size={22} strokeWidth={1.5} className={ACCENT} />
+                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-sky-300/60 transition-colors sm:h-16 sm:w-16 group-hover:border-sky-300 group-hover:bg-sky-300/10">
+                  <Icon size={20} strokeWidth={1.5} className={ACCENT} />
                 </span>
-                <p className="mt-6 text-xs font-medium uppercase tracking-[0.2em] text-slate-400">{label}</p>
-                <p className="mt-2 break-words text-base leading-7 text-white">{value}</p>
+                <p className="mt-4 text-[10px] font-medium uppercase tracking-[0.16em] text-slate-400 sm:mt-6 sm:text-xs sm:tracking-[0.2em]">{label}</p>
+                <p className="mt-1.5 break-words text-sm leading-6 text-white sm:mt-2 sm:text-base sm:leading-7">{value}</p>
               </>
             );
             return (
               <li key={label} className="group border border-white/10 bg-black/10 text-center transition-colors hover:border-white/20">
                 {href ? (
-                  <a href={href} className="block h-full px-6 py-8 sm:py-12">
+                  <a href={href} className="block h-full px-3 py-7 sm:px-6 sm:py-12">
                     {body}
                   </a>
                 ) : (
-                  <div className="h-full px-6 py-8 sm:py-12">{body}</div>
+                  <div className="h-full px-3 py-7 sm:px-6 sm:py-12">{body}</div>
                 )}
               </li>
             );

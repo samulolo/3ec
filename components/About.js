@@ -56,7 +56,7 @@ export default function About() {
             <div key={label} className={`flex items-center gap-4 py-8 ${i > 0 ? "lg:border-l lg:border-slate-200 lg:pl-8" : ""} ${i % 2 === 1 ? "border-l border-slate-200 pl-6 lg:pl-8" : ""}`}>
               <Icon size={28} className="shrink-0 text-brand-800" strokeWidth={1.5} />
               <div>
-                <p className="font-heading text-2xl font-semibold text-slate-900">{value}</p>
+                <p className="font-heading text-xl font-semibold text-slate-900 sm:text-2xl">{value}</p>
                 <p className="text-sm text-slate-500">{label}</p>
               </div>
             </div>
