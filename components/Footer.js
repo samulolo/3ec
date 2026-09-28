@@ -40,7 +40,7 @@ export default function Footer() {
             <h3 className="footer-title">Serviços</h3>
             <ul className="mt-5 space-y-2.5 text-sm">
               {services.map((s) => (
-                <li key={s}><a href="#servicos" className="hover:text-white">{s}</a></li>
+                <li key={s}><Link href="/servicos" className="hover:text-white">{s}</Link></li>
               ))}
             </ul>
           </div>
