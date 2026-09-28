@@ -1,5 +1,6 @@
 import { ClipboardCheck, Ruler, ShieldCheck, Sparkles } from "lucide-react";
 import { SITE } from "@/lib/site";
+import Reveal from "@/components/Reveal";
 
 const commitments = [
   { icon: Ruler, title: "Avaliação técnica", text: "Medições no local e escolha da solução adequada antes de qualquer execução." },
@@ -13,7 +14,7 @@ export default function WhyChoose() {
     <section id="qualidade" className="scroll-mt-28 border-t border-slate-200 bg-slate-50 py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
+          <Reveal>
             <p className="eyebrow">Política de qualidade</p>
             <h2 className="section-title mt-4">Compromissos que assumimos em cada obra</h2>
             <p className="mt-5 leading-7 text-slate-600">
@@ -26,16 +27,16 @@ export default function WhyChoose() {
                 Trabalhamos na {SITE.area}. Deslocamo-nos ao local para avaliação sem compromisso.
               </p>
             </div>
-          </div>
+          </Reveal>
           <div className="grid gap-px border border-slate-200 bg-slate-200 sm:grid-cols-2">
-            {commitments.map(({ icon: Icon, title, text }) => (
-              <article key={title} className="bg-white p-8">
+            {commitments.map(({ icon: Icon, title, text }, i) => (
+              <Reveal as="article" key={title} delay={(i % 2) * 120} className="bg-white p-8">
                 <div className="flex h-12 w-12 items-center justify-center bg-brand-800 text-white">
                   <Icon size={22} strokeWidth={1.75} />
                 </div>
                 <h3 className="mt-6 font-heading text-lg font-semibold text-slate-900">{title}</h3>
                 <p className="mt-3 text-sm leading-6 text-slate-600">{text}</p>
-              </article>
+              </Reveal>
             ))}
           </div>
         </div>

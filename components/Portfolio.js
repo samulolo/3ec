@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Reveal from "@/components/Reveal";
 
 const projects = [
   { title: "Caixilharia em alumínio preto", category: "Janelas", image: "/portfolio/caixilharia-aluminio-preta.jpg" },
@@ -12,16 +13,18 @@ export default function Portfolio() {
   return (
     <section id="projetos" className="scroll-mt-28 bg-white py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-14 max-w-2xl">
+        <Reveal className="mb-14 max-w-2xl">
           <p className="eyebrow">Projetos</p>
           <h2 className="section-title mt-4">Trabalhos realizados</h2>
           <p className="mt-4 leading-7 text-slate-600">Alguns exemplos reais de intervenções em janelas, portas, fachadas e vidro.</p>
-        </div>
+        </Reveal>
 
         <div className="grid auto-rows-[260px] gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[240px]">
           {projects.map((p, i) => (
-            <figure
+            <Reveal
+              as="figure"
               key={p.title}
+              delay={i * 100}
               className={`group relative overflow-hidden bg-slate-200 ${i === 0 ? "sm:col-span-2 sm:row-span-2" : ""}`}
             >
               <Image src={p.image} alt={p.title} fill sizes={i === 0 ? "(min-width: 640px) 50vw, 100vw" : "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"} className="object-cover transition-transform duration-700 group-hover:scale-105" />
@@ -31,7 +34,7 @@ export default function Portfolio() {
                 <p className="mt-1 font-heading text-lg font-semibold">{p.title}</p>
                 <span className="mt-3 block h-[3px] w-8 bg-white transition-all duration-300 group-hover:w-16" />
               </figcaption>
-            </figure>
+            </Reveal>
           ))}
         </div>
       </div>

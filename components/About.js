@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Award, CheckCircle2, MapPin, ThumbsUp, Users } from "lucide-react";
+import Reveal from "@/components/Reveal";
 
 const stats = [
   { icon: Award, value: "5+", label: "Anos de experiência" },
@@ -15,7 +16,7 @@ export default function About() {
     <section id="empresa" className="scroll-mt-28 bg-white pb-24 pt-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-14 lg:grid-cols-2">
-          <div className="relative">
+          <Reveal className="relative">
             <div className="relative aspect-[4/3] overflow-hidden">
               <Image src="/services/aluminio.jpg" alt="Técnico da Caixilhoaqui a afinar caixilharia" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
             </div>
@@ -24,9 +25,9 @@ export default function About() {
               <p className="mt-1 text-sm leading-6 text-brand-100">anos de experiência em alumínio, vidro e estores</p>
             </div>
             <div className="absolute -left-4 -top-4 -z-0 hidden h-24 w-24 border-l-4 border-t-4 border-brand-800 lg:block" />
-          </div>
+          </Reveal>
 
-          <div>
+          <Reveal delay={150}>
             <p className="eyebrow">Quem somos</p>
             <h2 className="section-title mt-4">Uma empresa de caixilharia focada em fazer bem à primeira.</h2>
             <div className="mt-6 space-y-4 leading-7 text-slate-600">
@@ -48,18 +49,18 @@ export default function About() {
               ))}
             </ul>
             <a href="#contacto" className="btn-brand mt-10">Fale connosco</a>
-          </div>
+          </Reveal>
         </div>
 
         <div className="mt-24 grid grid-cols-2 border-y border-slate-200 lg:grid-cols-4">
           {stats.map(({ icon: Icon, value, label }, i) => (
-            <div key={label} className={`flex items-center gap-4 py-8 ${i > 0 ? "lg:border-l lg:border-slate-200 lg:pl-8" : ""} ${i % 2 === 1 ? "border-l border-slate-200 pl-6 lg:pl-8" : ""}`}>
+            <Reveal key={label} delay={i * 100} className={`flex items-center gap-4 py-8 ${i > 0 ? "lg:border-l lg:border-slate-200 lg:pl-8" : ""} ${i % 2 === 1 ? "border-l border-slate-200 pl-6 lg:pl-8" : ""}`}>
               <Icon size={28} className="shrink-0 text-brand-800" strokeWidth={1.5} />
               <div>
                 <p className="font-heading text-xl font-semibold text-slate-900 sm:text-2xl">{value}</p>
                 <p className="text-sm text-slate-500">{label}</p>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

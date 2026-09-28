@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site";
 export default function CTA() {
   return (
     <section className="bg-brand-800">
-      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-4 py-14 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+      <div className="mx-auto flex flex-col max-w-7xl flex-col items-start justify-between gap-8 px-4 py-14 sm:px-6 lg:items-center lg:px-8">
         <div>
           <h2 className="font-heading text-2xl font-semibold text-white md:text-3xl">Tem uma obra ou reparação em vista?</h2>
           <p className="mt-2 text-brand-100">Peça já o seu orçamento — respondemos em 24h úteis.</p>
