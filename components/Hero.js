@@ -36,7 +36,7 @@ export default function Hero() {
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <a
-                href="#contacto"
+                href="#orcamento"
                 className="inline-flex items-center justify-center gap-3 bg-white px-8 py-4 font-heading text-[13px] font-semibold uppercase tracking-[0.12em] text-brand-900 transition-colors hover:bg-brand-50"
               >
                 Pedir orçamento <ArrowRight size={17} />

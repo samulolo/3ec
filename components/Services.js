@@ -52,7 +52,7 @@ export default function Services() {
               Da medição à montagem, tratamos de todo o processo — para obras novas, remodelações e reparações.
             </p>
           </div>
-          <a href="#contacto" className="btn-brand-outline w-fit">Pedir orçamento</a>
+          <a href="#orcamento" className="btn-brand-outline w-fit">Pedir orçamento</a>
         </div>
 
         <div className="grid gap-px border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-3">
@@ -83,7 +83,7 @@ export default function Services() {
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-600">{s.subtitle}</p>
                   <h3 className="mt-2 font-heading text-xl font-semibold text-slate-900">{s.title}</h3>
                   <p className="mt-3 flex-1 text-sm leading-6 text-slate-600">{s.description}</p>
-                  <a href="#contacto" className="mt-6 inline-flex items-center gap-2 font-heading text-xs font-semibold uppercase tracking-[0.14em] text-brand-800 group-hover:gap-3">
+                  <a href="#orcamento" className="mt-6 inline-flex items-center gap-2 font-heading text-xs font-semibold uppercase tracking-[0.14em] text-brand-800 group-hover:gap-3">
                     Pedir orçamento <ArrowRight size={14} className="transition-all" />
                   </a>
                 </div>

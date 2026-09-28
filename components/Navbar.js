@@ -89,7 +89,7 @@ export default function Navbar() {
 
           <div className="flex items-center gap-3">
             <a
-              href="#contacto"
+              href="#orcamento"
               className="hidden bg-brand-800 px-6 py-3 font-heading text-[13px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-brand-900 md:inline-flex"
             >
               Pedir orçamento
@@ -178,7 +178,7 @@ export default function Navbar() {
 
           <div className="shrink-0 space-y-4 border-t border-slate-200 p-5">
             <a
-              href="#contacto"
+              href="#orcamento"
               onClick={close}
               tabIndex={menuOpen ? 0 : -1}
               className="flex items-center justify-center gap-2 bg-brand-800 py-4 font-heading text-sm font-semibold uppercase tracking-[0.12em] text-white hover:bg-brand-900"

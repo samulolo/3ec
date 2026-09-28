@@ -1,20 +1,46 @@
 "use client";
 
-import { useState } from "react";
-import { Send, CheckCircle, AlertCircle, Phone, Mail, MapPin, Clock } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { AlertCircle, CheckCircle, Clock, Mail, MapPin, Phone, Plus } from "lucide-react";
 import { EMPTY_CUSTOMER_FORM, SERVICE_OPTIONS } from "@/lib/customer-model";
 import { SITE } from "@/lib/site";
 
 const contactInfo = [
+  { icon: MapPin, label: "Área de atuação", value: SITE.area, href: null },
   { icon: Phone, label: "Telefone", value: SITE.phone, href: SITE.phoneHref },
   { icon: Mail, label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
-  { icon: MapPin, label: "Área de atuação", value: SITE.area, href: null },
   { icon: Clock, label: "Horário", value: SITE.hours, href: null },
 ];
+
+// Cor de destaque da secção (azul claro do "aqui" do logótipo)
+const ACCENT = "text-sky-300";
+
+const field =
+  "w-full border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-sky-300/70 focus:bg-white/[0.07]";
+const labelCls = "mb-2 block text-[11px] font-medium uppercase tracking-[0.18em] text-slate-400";
 
 export default function ContactForm() {
   const [form, setForm] = useState(EMPTY_CUSTOMER_FORM);
   const [status, setStatus] = useState("idle"); // idle | loading | success | error
+  const [open, setOpen] = useState(false);
+  const formRef = useRef(null);
+
+  // Links para #orcamento (botões "Pedir orçamento") abrem o formulário
+  useEffect(() => {
+    const check = () => {
+      if (window.location.hash === "#orcamento") {
+        setOpen(true);
+        setTimeout(() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+      }
+    };
+    check();
+    window.addEventListener("hashchange", check);
+    return () => window.removeEventListener("hashchange", check);
+  }, []);
+
+  useEffect(() => {
+    if (open) setTimeout(() => formRef.current?.querySelector("input")?.focus({ preventScroll: true }), 350);
+  }, [open]);
 
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -38,152 +64,149 @@ export default function ContactForm() {
   };
 
   return (
-    <section id="contacto" className="scroll-mt-28 bg-white py-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 border border-slate-200 lg:grid-cols-5">
-          {/* Contact info */}
-          <div className="bg-brand-900 p-8 text-white md:p-10 lg:col-span-2">
-            <p className="eyebrow text-brand-200">Contactos</p>
-            <h2 className="mt-4 font-heading text-3xl font-semibold">Peça o seu orçamento</h2>
-            <p className="mt-4 leading-7 text-brand-100">
-              Preencha o formulário ou contacte-nos diretamente. Respondemos em menos de 24 horas úteis.
-            </p>
-            <ul className="mt-10 space-y-6">
-              {contactInfo.map(({ icon: Icon, label, value, href }) => (
-                <li key={label} className="flex items-start gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-white/20">
-                    <Icon size={18} className="text-brand-100" />
-                  </span>
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-200">{label}</p>
-                    {href ? (
-                      <a href={href} className="font-medium text-white hover:underline">{value}</a>
-                    ) : (
-                      <p className="font-medium text-white">{value}</p>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+    <section id="contacto" className="scroll-mt-20 bg-brand-900 py-24 text-white">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Cabeçalho */}
+        <div className="text-center">
+          <span className="mx-auto block h-px w-16 bg-sky-300/70" />
+          <p className={`mt-6 font-heading text-sm font-medium uppercase tracking-[0.22em] ${ACCENT}`}>Contactos</p>
+          <h2 className="mt-4 font-heading text-3xl font-medium leading-tight sm:text-4xl md:text-5xl">
+            Fale connosco sobre a sua obra
+          </h2>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-300">
+            Janelas, portas, vidros, estores ou toldos? Peça o seu orçamento — respondemos em menos de 24 horas úteis.
+          </p>
+        </div>
 
-          {/* Form */}
-          <div className="lg:col-span-3">
-            <div className="p-8 md:p-10">
-              {status === "success" ? (
-                <div className="text-center py-10">
-                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
-                    <CheckCircle size={32} className="text-green-500" />
-                  </div>
-                  <h3 className="mb-2 font-heading text-xl font-semibold text-slate-900">Mensagem enviada!</h3>
-                  <p className="text-slate-500 mb-6">
-                    Obrigado pelo contacto. Entraremos em contacto em breve.
-                  </p>
-                  <button onClick={() => setStatus("idle")} className="btn-brand-outline">
-                    Enviar outra mensagem
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label htmlFor="name" className="label">Nome *</label>
-                      <input
-                        id="name"
-                        name="name"
-                        type="text"
-                        required
-                        value={form.name}
-                        onChange={handleChange}
-                        placeholder="O seu nome"
-                        className="input-field"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="phone" className="label">Telefone</label>
-                      <input
-                        id="phone"
-                        name="phone"
-                        type="tel"
-                        value={form.phone}
-                        onChange={handleChange}
-                        placeholder="9xx xxx xxx"
-                        className="input-field"
-                      />
-                    </div>
-                  </div>
+        {/* Cartões de contacto */}
+        <ul className="mt-12 grid gap-4 sm:mt-16 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+          {contactInfo.map(({ icon: Icon, label, value, href }) => {
+            const body = (
+              <>
+                <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-sky-300/60 transition-colors group-hover:border-sky-300 group-hover:bg-sky-300/10">
+                  <Icon size={22} strokeWidth={1.5} className={ACCENT} />
+                </span>
+                <p className="mt-6 text-xs font-medium uppercase tracking-[0.2em] text-slate-400">{label}</p>
+                <p className="mt-2 break-words text-base leading-7 text-white">{value}</p>
+              </>
+            );
+            return (
+              <li key={label} className="group border border-white/10 bg-black/10 text-center transition-colors hover:border-white/20">
+                {href ? (
+                  <a href={href} className="block h-full px-6 py-8 sm:py-12">
+                    {body}
+                  </a>
+                ) : (
+                  <div className="h-full px-6 py-8 sm:py-12">{body}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
 
-                  <div>
-                    <label htmlFor="email" className="label">Email *</label>
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      required
-                      value={form.email}
-                      onChange={handleChange}
-                      placeholder="o.seu@email.com"
-                      className="input-field"
-                    />
-                  </div>
+        <p className="mt-16 text-center text-xs uppercase tracking-[0.22em] text-slate-400">
+          {SITE.name} · {SITE.tagline}
+        </p>
 
-                  <div>
-                    <label htmlFor="service" className="label">Serviço pretendido</label>
-                    <select
-                      id="service"
-                      name="service"
-                      value={form.service}
-                      onChange={handleChange}
-                      className="input-field"
-                    >
-                      <option value="">Selecione um serviço</option>
-                      {SERVICE_OPTIONS.map((s) => (
-                        <option key={s} value={s}>{s}</option>
-                      ))}
-                    </select>
-                  </div>
+        <div className="mt-8 text-center">
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="orcamento"
+            className="inline-flex items-center gap-4 bg-slate-50 px-10 py-5 text-sm font-medium uppercase tracking-[0.16em] text-slate-900 transition-colors hover:bg-white"
+          >
+            Envie-nos um email
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-800 text-white">
+              <Plus size={16} className={`transition-transform duration-300 ${open ? "rotate-45" : ""}`} />
+            </span>
+          </button>
+        </div>
 
-                  <div>
-                    <label htmlFor="message" className="label">Mensagem *</label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      required
-                      rows={4}
-                      value={form.message}
-                      onChange={handleChange}
-                      placeholder="Descreva o seu projeto ou problema..."
-                      className="input-field resize-none"
-                    />
-                  </div>
+        {/* Formulário (abre com o botão) */}
+        <div
+          id="orcamento"
+          ref={formRef}
+          className={`grid scroll-mt-24 transition-[grid-template-rows,opacity] duration-500 ease-out ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+        >
+          <div className="min-h-0 overflow-hidden" inert={open ? undefined : ""}>
+        <div className="mx-auto mt-10 max-w-3xl border border-white/10 bg-black/10 p-6 sm:p-10">
+          <p className="text-center text-xs font-medium uppercase tracking-[0.22em] text-slate-400">Pedido de orçamento</p>
 
-                  {status === "error" && (
-                    <div className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
-                      <AlertCircle size={16} />
-                      Ocorreu um erro. Por favor tente novamente ou contacte-nos por telefone.
-                    </div>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={status === "loading"}
-                    className="btn-brand w-full disabled:cursor-not-allowed disabled:opacity-60"
-                  >
-                    {status === "loading" ? (
-                      <>
-                        <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                        A enviar...
-                      </>
-                    ) : (
-                      <>
-                        <Send size={18} />
-                        Enviar pedido de contacto
-                      </>
-                    )}
-                  </button>
-                </form>
-              )}
+          {status === "success" ? (
+            <div className="py-10 text-center">
+              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-sky-300/60">
+                <CheckCircle size={26} strokeWidth={1.5} className={ACCENT} />
+              </span>
+              <h3 className="mt-6 font-heading text-2xl font-medium">Mensagem enviada</h3>
+              <p className="mt-2 text-slate-300">Obrigado pelo contacto. Respondemos em breve.</p>
+              <button
+                type="button"
+                onClick={() => setStatus("idle")}
+                className="mt-8 border border-white/30 px-6 py-3 text-xs font-medium uppercase tracking-[0.18em] text-white transition-colors hover:bg-white/10"
+              >
+                Enviar outro pedido
+              </button>
             </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="name" className={labelCls}>Nome *</label>
+                  <input id="name" name="name" type="text" required value={form.name} onChange={handleChange} placeholder="O seu nome" className={field} />
+                </div>
+                <div>
+                  <label htmlFor="phone" className={labelCls}>Telefone</label>
+                  <input id="phone" name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="9xx xxx xxx" className={field} />
+                </div>
+              </div>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="email" className={labelCls}>Email *</label>
+                  <input id="email" name="email" type="email" required value={form.email} onChange={handleChange} placeholder="o.seu@email.com" className={field} />
+                </div>
+                <div>
+                  <label htmlFor="service" className={labelCls}>Serviço</label>
+                  <select id="service" name="service" value={form.service} onChange={handleChange} className={`${field} [&>option]:text-slate-900`}>
+                    <option value="">Selecione um serviço</option>
+                    {SERVICE_OPTIONS.map((s) => (
+                      <option key={s} value={s}>{s}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label htmlFor="message" className={labelCls}>Mensagem *</label>
+                <textarea id="message" name="message" required rows={4} value={form.message} onChange={handleChange} placeholder="Descreva o trabalho que precisa..." className={`${field} resize-none`} />
+              </div>
+
+              {status === "error" && (
+                <div className="flex items-center gap-2 border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+                  <AlertCircle size={16} />
+                  Ocorreu um erro. Tente novamente ou contacte-nos por telefone.
+                </div>
+              )}
+
+              <div className="pt-2 text-center">
+                <button
+                  type="submit"
+                  disabled={status === "loading"}
+                  className="inline-flex items-center gap-4 bg-slate-50 px-10 py-5 text-sm font-medium uppercase tracking-[0.16em] text-slate-900 transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {status === "loading" ? "A enviar..." : "Enviar pedido"}
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-800 text-white">
+                    {status === "loading" ? (
+                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                    ) : (
+                      <Plus size={16} />
+                    )}
+                  </span>
+                </button>
+              </div>
+            </form>
+          )}
+        </div>
+
           </div>
         </div>
       </div>
