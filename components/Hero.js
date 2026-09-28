@@ -11,7 +11,7 @@ const highlights = [
 
 export default function Hero() {
   return (
-    <section className="relative">
+    <section id="inicio" className="relative">
       <div className="relative overflow-hidden bg-brand-950">
         <div
           className="absolute inset-0 bg-cover bg-center"
@@ -20,7 +20,7 @@ export default function Hero() {
               "linear-gradient(90deg, rgba(15,23,42,0.88) 0%, rgba(15,23,42,0.72) 46%, rgba(15,23,42,0.36) 100%), url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1800&q=82')",
           }}
         />
-        <div className="relative mx-auto max-w-7xl px-4 pb-28 pt-20 sm:px-6 md:pb-32 md:pt-28 lg:px-8">
+        <div className="relative mx-auto max-w-7xl px-4 pb-28 pt-36 sm:px-6 md:pb-32 md:pt-52 lg:px-8">
           <Reveal className="max-w-3xl">
             <div className="mb-6 flex items-center gap-3">
               <span className="h-[3px] w-10 bg-white" />

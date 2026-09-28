@@ -9,6 +9,8 @@ import { NAV_LINKS, SITE } from "@/lib/site";
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  // Enquanto o hero está por baixo do cabeçalho, o cabeçalho fica transparente
+  const [overHero, setOverHero] = useState(true);
   const closeRef = useRef(null);
   const toggleRef = useRef(null);
   const close = useCallback(() => setMenuOpen(false), []);
@@ -33,16 +35,26 @@ export default function Navbar() {
   }, [menuOpen]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+      const hero = document.getElementById("inicio");
+      setOverHero(hero ? hero.getBoundingClientRect().bottom > 90 : false);
+    };
     onScroll();
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
+  const clear = overHero && !menuOpen;
+
   return (
-    <header className="sticky top-0 z-50">
+    <header className="fixed inset-x-0 top-0 z-50">
       {/* Barra superior */}
-      <div className={`hidden bg-brand-900 text-brand-100 transition-all duration-300 md:block ${scrolled ? "h-0 overflow-hidden" : "h-10"}`}>
+      <div className={`hidden text-brand-100 transition-all duration-300 md:block ${clear ? "bg-transparent" : "bg-brand-900"} ${scrolled ? "h-0 overflow-hidden" : "h-10"}`}>
         <div className="mx-auto flex h-10 max-w-7xl items-center justify-between px-4 text-xs sm:px-6 lg:px-8">
           <div className="flex items-center gap-6">
             <a href={SITE.phoneHref} className="flex items-center gap-2 hover:text-white">
@@ -69,10 +81,14 @@ export default function Navbar() {
       </div>
 
       {/* Navegação principal */}
-      <div className={`border-b border-slate-200 bg-white transition-shadow ${scrolled ? "shadow-sm" : ""}`}>
+      <div className={`border-b transition-colors duration-300 ${clear ? "border-transparent bg-transparent" : "border-slate-200 bg-white"} ${scrolled && !clear ? "shadow-sm" : ""}`}>
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 md:h-20 lg:px-8">
           <Link href="/" className="flex items-center" aria-label="Caixilhoaqui — início">
-            <Image src="/logo-horizontal.svg" alt="Caixilhoaqui" width={220} height={44} priority className="h-8 w-auto md:h-10" />
+            <span className="relative block">
+              {/* As duas versões do logótipo ficam carregadas; troca-se só a visibilidade (sem piscar) */}
+              <Image src="/logo-horizontal.svg" alt="Caixilhoaqui" width={220} height={44} priority className={`h-8 w-auto transition-opacity duration-300 md:h-10 ${clear ? "opacity-0" : "opacity-100"}`} />
+              <Image src="/logo-horizontal-white.svg" alt="" aria-hidden="true" width={220} height={44} priority className={`absolute inset-0 h-8 w-auto transition-opacity duration-300 md:h-10 ${clear ? "opacity-100" : "opacity-0"}`} />
+            </span>
           </Link>
 
           <nav className="hidden items-center lg:flex">
@@ -80,7 +96,7 @@ export default function Navbar() {
               <a
                 key={l.href}
                 href={l.href}
-                className="relative px-4 py-2 font-heading text-[13px] font-medium uppercase tracking-[0.12em] text-slate-700 transition-colors after:absolute after:inset-x-4 after:-bottom-[26px] after:h-[3px] after:scale-x-0 after:bg-brand-800 after:transition-transform hover:text-brand-800 hover:after:scale-x-100"
+                className={`relative px-4 py-2 font-heading text-[13px] font-medium uppercase tracking-[0.12em] transition-colors after:absolute after:inset-x-4 after:-bottom-[26px] after:h-[3px] after:scale-x-0 after:transition-transform hover:after:scale-x-100 ${clear ? "text-white/85 after:bg-white hover:text-white" : "text-slate-700 after:bg-brand-800 hover:text-brand-800"}`}
               >
                 {l.label}
               </a>
@@ -90,18 +106,18 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <a
               href="#orcamento"
-              className="hidden bg-brand-800 px-6 py-3 font-heading text-[13px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-brand-900 md:inline-flex"
+              className={`hidden px-6 py-3 font-heading text-[13px] font-semibold uppercase tracking-[0.12em] transition-colors md:inline-flex ${clear ? "bg-white text-brand-900 hover:bg-slate-100" : "bg-brand-800 text-white hover:bg-brand-900"}`}
             >
               Pedir orçamento
             </a>
-            <a href={SITE.phoneHref} className="flex h-11 w-11 items-center justify-center border border-slate-200 text-slate-800 md:hidden" aria-label={`Ligar ${SITE.phone}`}>
+            <a href={SITE.phoneHref} className={`flex h-11 w-11 items-center justify-center border transition-colors md:hidden ${clear ? "border-white/30 text-white" : "border-slate-200 text-slate-800"}`} aria-label={`Ligar ${SITE.phone}`}>
               <Phone size={18} />
             </a>
             <button
               ref={toggleRef}
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="flex h-11 items-center gap-2 bg-brand-800 px-3 font-heading text-xs font-semibold uppercase tracking-[0.12em] text-white lg:hidden"
+              className={`flex h-11 items-center gap-2 px-3 font-heading text-xs font-semibold uppercase tracking-[0.12em] transition-colors lg:hidden ${clear ? "border border-white/30 bg-white/10 text-white" : "bg-brand-800 text-white"}`}
               aria-label="Abrir menu"
               aria-expanded={menuOpen}
               aria-controls="menu-movel"
