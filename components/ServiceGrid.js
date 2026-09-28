@@ -17,7 +17,7 @@ export default function ServiceGrid({ featured = false }) {
       <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
         {services.map((s, i) => (
           <Reveal key={s.title} delay={(i % 3) * 120} className={services.length % 2 === 1 && i === services.length - 1 ? "col-span-2 aspect-[3/2] lg:col-span-1 lg:aspect-[3/4]" : "aspect-[3/4]"}>
-            <PhotoCard title={s.title} image={s.image} contain={s.contain} icon={s.icon} onClick={() => setSelected(s)} />
+            <PhotoCard title={s.title} subtitle={s.subtitle} image={s.image} contain={s.contain} icon={s.icon} onClick={() => setSelected(s)} />
           </Reveal>
         ))}
       </div>

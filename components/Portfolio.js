@@ -76,7 +76,7 @@ export default function Portfolio() {
         >
           {projects.map((p, i) => (
             <Reveal as="li" key={p.title} delay={i * 100} className="aspect-[3/4] w-[75vw] shrink-0 snap-start sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
-              <PhotoCard title={p.title} image={p.image} onClick={() => setSelected(p)} sizes="(min-width: 1024px) 30vw, 75vw" />
+              <PhotoCard title={p.title} subtitle={p.subtitle} image={p.image} onClick={() => setSelected(p)} sizes="(min-width: 1024px) 30vw, 75vw" />
             </Reveal>
           ))}
         </ul>

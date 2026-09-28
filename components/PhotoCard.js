@@ -7,7 +7,7 @@ import Image from "next/image";
  * - `image`: foto (object-cover) · `contain`: true para imagens de produto em fundo claro
  * - `icon`: ícone quando não há imagem
  */
-export default function PhotoCard({ title, image, contain = false, icon: Icon, onClick, className = "", sizes }) {
+export default function PhotoCard({ title, subtitle, image, contain = false, icon: Icon, onClick, className = "", sizes }) {
   return (
     <button
       type="button"
@@ -39,9 +39,13 @@ export default function PhotoCard({ title, image, contain = false, icon: Icon, o
       </span>
 
       <span className="absolute inset-x-0 bottom-0 p-4 sm:p-7">
-        <span className="block font-heading text-base font-bold uppercase leading-tight tracking-[0.14em] text-white sm:text-2xl lg:text-[1.7rem]">
+        {subtitle && (
+          <span className="mb-1.5 block text-[10px] font-medium uppercase tracking-[0.22em] text-white/70 sm:mb-2 sm:text-[11px]">{subtitle}</span>
+        )}
+        <span className="block font-heading text-sm font-semibold uppercase leading-snug tracking-[0.16em] text-white sm:text-lg lg:text-xl">
           {title}
         </span>
+        <span className="mt-3 block h-[2px] w-6 bg-white/80 transition-all duration-500 group-hover:w-12 sm:mt-4" />
       </span>
     </button>
   );

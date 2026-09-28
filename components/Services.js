@@ -10,7 +10,7 @@ export default function Services() {
         <Reveal className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="eyebrow">Serviços</p>
-            <h2 className="section-title mt-4">Soluções completas em caixilharia</h2>
+            <h2 className="mt-4 font-heading text-2xl font-semibold text-slate-900 md:text-3xl">Soluções completas em caixilharia</h2>
           </div>
           <Link href="/servicos" className="btn-brand-outline hidden w-fit lg:inline-flex">
             Ver mais serviços <ArrowRight size={16} />
