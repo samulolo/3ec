@@ -56,16 +56,16 @@ export default function About() {
   const [more, setMore] = useState(false);
 
   return (
-    <section id="empresa" className="relative scroll-mt-28 overflow-hidden bg-white pb-28 pt-32">
+    <section id="empresa" className="relative scroll-mt-28 overflow-hidden bg-white pb-24 pt-28">
       <Sketch className="pointer-events-none absolute bottom-0 right-0 hidden w-[380px] text-slate-300 lg:block xl:w-[500px]" />
 
-      <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
-        <p className="font-heading text-sm font-medium uppercase tracking-[0.3em] text-slate-900 sm:text-base">Quem somos</p>
-        <h2 className="mt-3 font-heading text-4xl font-bold uppercase tracking-[0.12em] text-slate-900 sm:text-5xl">
+      <div className="relative mx-auto max-w-2xl px-4 text-center sm:px-6">
+        <p className="font-heading text-xs font-medium uppercase tracking-[0.3em] text-slate-900 sm:text-sm">Quem somos</p>
+        <h2 className="mt-2 font-heading text-2xl font-bold uppercase tracking-[0.12em] text-slate-900 sm:text-3xl">
           Caixilhoaqui
         </h2>
 
-        <p className="mt-10 text-base leading-8 tracking-wide text-slate-500 sm:text-lg sm:leading-9">
+        <p className="mt-8 text-sm leading-7 tracking-wide text-slate-500 sm:text-[15px] sm:leading-8">
           A <strong className="font-semibold text-slate-700">Caixilhoaqui</strong> dedica-se à{" "}
           <strong className="font-semibold text-slate-700">montagem, reparação e manutenção de caixilharia em alumínio e PVC</strong>,
           vidros, estores e toldos, para habitação, comércio e condomínios na{" "}
@@ -77,7 +77,7 @@ export default function About() {
           className={`grid transition-[grid-template-rows,opacity] duration-500 ease-out ${more ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
         >
           <div className="min-h-0 overflow-hidden" inert={more ? undefined : ""}>
-            <p className="mt-6 text-base leading-8 tracking-wide text-slate-500 sm:text-lg sm:leading-9">
+            <p className="mt-5 text-sm leading-7 tracking-wide text-slate-500 sm:text-[15px] sm:leading-8">
               Cada trabalho começa com uma <strong className="font-semibold text-slate-700">avaliação técnica no local</strong> e
               um <strong className="font-semibold text-slate-700">orçamento claro e detalhado</strong>. Cumprimos os prazos
               combinados e deixamos a obra limpa.
@@ -85,8 +85,8 @@ export default function About() {
             <div className="mx-auto mt-10 grid max-w-xl grid-cols-3 gap-4 border-y border-slate-200 py-8">
               {stats.map((s) => (
                 <div key={s.label}>
-                  <p className="font-heading text-3xl font-semibold text-slate-900">{s.value}</p>
-                  <p className="mt-1 text-xs uppercase leading-5 tracking-[0.14em] text-slate-500">{s.label}</p>
+                  <p className="font-heading text-2xl font-semibold text-slate-900">{s.value}</p>
+                  <p className="mt-1 text-[10px] uppercase leading-4 tracking-[0.14em] text-slate-500 sm:text-[11px]">{s.label}</p>
                 </div>
               ))}
             </div>
@@ -98,7 +98,7 @@ export default function About() {
           onClick={() => setMore((v) => !v)}
           aria-expanded={more}
           aria-controls="quem-somos-mais"
-          className="group relative mt-12 inline-block px-8 py-4 font-heading text-sm font-semibold uppercase tracking-[0.24em] text-slate-900"
+          className="group relative mt-10 inline-block px-7 py-3.5 font-heading text-xs font-semibold uppercase tracking-[0.24em] text-slate-900"
         >
           {/* moldura em "parênteses retos": linha de cima com traço à direita, linha de baixo com traço à esquerda */}
           <span className="absolute inset-x-0 top-0 h-2.5 border-r-2 border-t-2 border-slate-900 transition-all duration-300 group-hover:h-full" />
