@@ -54,7 +54,7 @@ export default function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       {/* Barra superior */}
-      <div className={`hidden text-brand-100 transition-all duration-300 md:block ${clear ? "border-b border-white/10 bg-transparent" : "bg-brand-900"} ${scrolled ? "h-0 overflow-hidden border-b-0" : "h-10"}`}>
+      <div className={`hidden text-brand-100 transition-all duration-300 md:block ${clear ? "bg-transparent" : "bg-brand-900"} ${scrolled ? "h-0 overflow-hidden" : "h-10"}`}>
         <div className="mx-auto flex h-10 max-w-7xl items-center justify-between px-4 text-xs sm:px-6 lg:px-8">
           <div className="flex items-center gap-6">
             <a href={SITE.phoneHref} className="flex items-center gap-2 hover:text-white">
@@ -81,7 +81,7 @@ export default function Navbar() {
       </div>
 
       {/* Navegação principal */}
-      <div className={`border-b transition-colors duration-300 ${clear ? "border-white/10 bg-transparent" : "border-slate-200 bg-white"} ${scrolled && !clear ? "shadow-sm" : ""}`}>
+      <div className={`border-b transition-colors duration-300 ${clear ? "border-transparent bg-transparent" : "border-slate-200 bg-white"} ${scrolled && !clear ? "shadow-sm" : ""}`}>
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 md:h-20 lg:px-8">
           <Link href="/" className="flex items-center" aria-label="Caixilhoaqui — início">
             <span className="relative block">
