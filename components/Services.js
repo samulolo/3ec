@@ -44,6 +44,8 @@ const services = [
     title: "Toldos",
     subtitle: "Montagem",
     icon: Umbrella,
+    image: "/services/toldo.png",
+    contain: true,
     description: "Montagem de toldos para varandas, esplanadas e montras, com estrutura em alumínio e lona à medida.",
   },
 ];
