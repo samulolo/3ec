@@ -1,67 +1,58 @@
-import Image from "next/image";
-import { Award, CheckCircle2, MapPin, ThumbsUp, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-const stats = [
-  { icon: Award, value: "5+", label: "Anos de experiência" },
-  { icon: Users, value: "10+", label: "Clientes satisfeitos" },
-  { icon: ThumbsUp, value: "98%", label: "Taxa de satisfação" },
-  { icon: MapPin, value: "Baixa da Banheira", label: "e arredores" },
+const values = [
+  { title: "Avaliação no local", text: "Medimos e analisamos antes de propor qualquer solução." },
+  { title: "Orçamento claro", text: "Proposta escrita e detalhada, sem surpresas na obra." },
+  { title: "Prazos cumpridos", text: "Datas realistas, combinadas consigo e respeitadas." },
+  { title: "Obra limpa", text: "Protegemos o espaço e deixamos tudo arrumado no fim." },
 ];
 
-const values = ["Competência técnica", "Rigor nas medições", "Cumprimento de prazos", "Limpeza em obra"];
+const stats = [
+  { value: "5+", label: "anos de experiência" },
+  { value: "10+", label: "clientes satisfeitos" },
+  { value: "98%", label: "taxa de satisfação" },
+];
 
 export default function About() {
   return (
     <section id="empresa" className="scroll-mt-28 bg-white pb-24 pt-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-14 lg:grid-cols-2">
-          <div className="relative">
-            <div className="relative aspect-[4/3] overflow-hidden">
-              <Image src="/services/aluminio.jpg" alt="Técnico da Caixilhoaqui a afinar caixilharia" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-            </div>
-            <div className="absolute -bottom-8 right-0 hidden w-60 bg-brand-800 p-6 text-white sm:block lg:-right-8">
-              <p className="font-heading text-4xl font-semibold">5+</p>
-              <p className="mt-1 text-sm leading-6 text-brand-100">anos de experiência em alumínio, vidro e estores</p>
-            </div>
-            <div className="absolute -left-4 -top-4 -z-0 hidden h-24 w-24 border-l-4 border-t-4 border-brand-800 lg:block" />
-          </div>
-
-          <div>
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
             <p className="eyebrow">Quem somos</p>
-            <h2 className="section-title mt-4">Uma empresa de caixilharia focada em fazer bem à primeira.</h2>
-            <div className="mt-6 space-y-4 leading-7 text-slate-600">
-              <p>
-                A <strong className="text-slate-900">Caixilhoaqui</strong> é especializada em soluções de alumínio, PVC, vidro e estores
-                para habitação, comércio e condomínios. Respondemos a intervenções urgentes, reparações planeadas e obras de
-                substituição completa de caixilharia.
-              </p>
-              <p>
-                Cada trabalho começa com uma avaliação técnica no local e um orçamento detalhado. Executamos com materiais
-                adequados e acompanhamento até à entrega.
-              </p>
-            </div>
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-              {values.map((v) => (
-                <li key={v} className="flex items-center gap-3 font-medium text-slate-800">
-                  <CheckCircle2 size={18} className="shrink-0 text-brand-800" /> {v}
-                </li>
+            <h2 className="mt-5 font-heading text-4xl font-semibold leading-[1.1] text-slate-900 md:text-5xl">
+              Fazemos bem à primeira.
+            </h2>
+          </div>
+
+          <div className="lg:col-span-7 lg:pt-10">
+            <p className="text-lg leading-8 text-slate-600">
+              A <strong className="font-semibold text-slate-900">Caixilhoaqui</strong> monta, repara e faz manutenção de
+              janelas, portas, vidros, estores e toldos para casas, comércio e condomínios na Baixa da Banheira e arredores.
+            </p>
+            <div className="mt-8 grid grid-cols-3 gap-4 sm:flex sm:flex-wrap sm:items-center sm:gap-x-10 sm:gap-y-4">
+              {stats.map((s) => (
+                <p key={s.label} className="flex flex-col sm:flex-row sm:items-baseline sm:gap-2">
+                  <span className="font-heading text-2xl font-semibold text-slate-900">{s.value}</span>
+                  <span className="text-xs leading-5 text-slate-500 sm:text-sm">{s.label}</span>
+                </p>
               ))}
-            </ul>
-            <a href="#contacto" className="btn-brand mt-10">Fale connosco</a>
+            </div>
+            <a href="#contacto" className="mt-8 inline-flex items-center gap-2 font-heading text-sm font-semibold uppercase tracking-[0.14em] text-brand-800 hover:gap-3">
+              Fale connosco <ArrowRight size={16} className="transition-all" />
+            </a>
           </div>
         </div>
 
-        <div className="mt-24 grid grid-cols-2 border-y border-slate-200 lg:grid-cols-4">
-          {stats.map(({ icon: Icon, value, label }, i) => (
-            <div key={label} className={`flex items-center gap-4 py-8 ${i > 0 ? "lg:border-l lg:border-slate-200 lg:pl-8" : ""} ${i % 2 === 1 ? "border-l border-slate-200 pl-6 lg:pl-8" : ""}`}>
-              <Icon size={28} className="shrink-0 text-brand-800" strokeWidth={1.5} />
-              <div>
-                <p className="font-heading text-xl font-semibold text-slate-900 sm:text-2xl">{value}</p>
-                <p className="text-sm text-slate-500">{label}</p>
-              </div>
-            </div>
+        <ol className="mt-16 grid grid-cols-2 border-t border-slate-200 lg:grid-cols-4">
+          {values.map((v, i) => (
+            <li key={v.title} className={`border-b border-slate-200 py-6 pr-4 sm:py-8 sm:pr-8 lg:border-b-0 ${i > 0 ? "lg:border-l lg:pl-8" : ""} ${i % 2 === 1 ? "border-l pl-4 sm:pl-8" : ""}`}>
+              <span className="font-heading text-sm font-semibold text-slate-300">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-3 font-heading text-base font-semibold text-slate-900 sm:text-lg">{v.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600">{v.text}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
