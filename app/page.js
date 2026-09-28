@@ -2,7 +2,6 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import Process from "@/components/Process";
-import WhyChoose from "@/components/WhyChoose";
 import Portfolio from "@/components/Portfolio";
 import About from "@/components/About";
 import CTA from "@/components/CTA";
@@ -18,7 +17,6 @@ export default function Home() {
       <Services />
       <Process />
       <Portfolio />
-      <WhyChoose />
       <ContactForm />
       <CTA />
       <Footer />
