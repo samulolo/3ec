@@ -19,7 +19,7 @@ export default function Home() {
       <Process />
       <Portfolio />
       <WhyChoose />
-      <CTA />
+      {/* <CTA /> */}
       <ContactForm />
       <Footer />
     </main>

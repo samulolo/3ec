@@ -74,6 +74,8 @@ export default function ContactForm() {
     }
   };
 
+  
+
   return (
     <section id="contacto" className="scroll-mt-20 bg-brand-900 py-24 text-white">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
