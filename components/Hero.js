@@ -20,7 +20,7 @@ export default function Hero() {
               "linear-gradient(90deg, rgba(15,23,42,0.88) 0%, rgba(15,23,42,0.72) 46%, rgba(15,23,42,0.36) 100%), url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1800&q=82')",
           }}
         />
-        <div className="relative mx-auto max-w-7xl px-4 pb-40 pt-20 sm:px-6 md:pb-44 md:pt-28 lg:px-8">
+        <div className="relative mx-auto max-w-7xl px-4 pb-28 pt-20 sm:px-6 md:pb-32 md:pt-28 lg:px-8">
           <Reveal className="max-w-3xl">
             <div className="mb-6 flex items-center gap-3">
               <span className="h-[3px] w-10 bg-white" />
@@ -54,16 +54,16 @@ export default function Hero() {
       </div>
 
       {/* Faixa de destaques sobreposta */}
-      <div className="relative z-10 mx-auto -mt-24 max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto -mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 border border-slate-200 bg-white shadow-xl shadow-brand-950/10 lg:grid-cols-4">
           {highlights.map((h, i) => (
             <Reveal
               key={h.label}
               delay={150 + i * 100}
-              className={`p-6 md:p-8 ${i % 2 === 1 ? "border-l border-slate-200" : ""} ${i >= 2 ? "border-t border-slate-200 lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}
+              className={`p-5 md:px-6 md:py-5 ${i % 2 === 1 ? "border-l border-slate-200" : ""} ${i >= 2 ? "border-t border-slate-200 lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}
             >
-              <p className="font-heading text-2xl font-semibold text-brand-800 md:text-3xl">{h.value}</p>
-              <p className="mt-2 text-sm leading-6 text-slate-500">{h.label}</p>
+              <p className="font-heading text-lg font-semibold text-brand-800 md:text-xl">{h.value}</p>
+              <p className="mt-1 text-xs leading-5 text-slate-500 md:text-[13px]">{h.label}</p>
             </Reveal>
           ))}
         </div>
