@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowRight, Hammer, Square, Umbrella } from "lucide-react";
+import Reveal from "@/components/Reveal";
 
 const services = [
   {
@@ -44,7 +45,7 @@ export default function Services() {
   return (
     <section id="servicos" className="scroll-mt-28 bg-slate-50 py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <Reveal className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="eyebrow">Serviços</p>
             <h2 className="section-title mt-4">Soluções completas em caixilharia</h2>
@@ -53,13 +54,13 @@ export default function Services() {
             </p>
           </div>
           <a href="#orcamento" className="btn-brand-outline w-fit">Pedir orçamento</a>
-        </div>
+        </Reveal>
 
         <div className="grid gap-px border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => {
             const Icon = s.icon;
             return (
-              <article key={s.title} className="group flex flex-col bg-white">
+              <Reveal as="article" key={s.title} delay={(i % 3) * 120} className="group flex flex-col bg-white">
                 <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-white">
                   {s.image ? (
                     <Image
@@ -87,7 +88,7 @@ export default function Services() {
                     Pedir orçamento <ArrowRight size={14} className="transition-all" />
                   </a>
                 </div>
-              </article>
+              </Reveal>
             );
           })}
         </div>

@@ -1,5 +1,6 @@
 import { ArrowRight, Phone } from "lucide-react";
 import { SITE } from "@/lib/site";
+import Reveal from "@/components/Reveal";
 
 const highlights = [
   { value: "24h", label: "Resposta a pedidos de orçamento" },
@@ -20,7 +21,7 @@ export default function Hero() {
           }}
         />
         <div className="relative mx-auto max-w-7xl px-4 pb-40 pt-20 sm:px-6 md:pb-44 md:pt-28 lg:px-8">
-          <div className="max-w-3xl">
+          <Reveal className="max-w-3xl">
             <div className="mb-6 flex items-center gap-3">
               <span className="h-[3px] w-10 bg-white" />
               <p className="font-heading text-xs font-semibold uppercase tracking-[0.24em] text-brand-100">
@@ -48,7 +49,7 @@ export default function Hero() {
                 <Phone size={16} /> {SITE.phone}
               </a>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
 
@@ -56,13 +57,14 @@ export default function Hero() {
       <div className="relative z-10 mx-auto -mt-24 max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 border border-slate-200 bg-white shadow-xl shadow-brand-950/10 lg:grid-cols-4">
           {highlights.map((h, i) => (
-            <div
+            <Reveal
               key={h.label}
+              delay={150 + i * 100}
               className={`p-6 md:p-8 ${i % 2 === 1 ? "border-l border-slate-200" : ""} ${i >= 2 ? "border-t border-slate-200 lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}
             >
               <p className="font-heading text-2xl font-semibold text-brand-800 md:text-3xl">{h.value}</p>
               <p className="mt-2 text-sm leading-6 text-slate-500">{h.label}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

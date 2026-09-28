@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AlertCircle, CheckCircle, Clock, Mail, MapPin, Phone, Plus } from "lucide-react";
 import { EMPTY_CUSTOMER_FORM, SERVICE_OPTIONS } from "@/lib/customer-model";
 import { SITE } from "@/lib/site";
+import Reveal from "@/components/Reveal";
 
 const contactInfo = [
   { icon: MapPin, label: "Área de atuação", value: SITE.area, href: null },
@@ -81,7 +82,7 @@ export default function ContactForm() {
     <section id="contacto" className="scroll-mt-20 bg-brand-900 py-24 text-white">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Cabeçalho */}
-        <div className="text-center">
+        <Reveal className="text-center">
           <span className="mx-auto block h-px w-16 bg-sky-300/70" />
           <p className={`mt-6 font-heading text-sm font-medium uppercase tracking-[0.22em] ${ACCENT}`}>Contactos</p>
           <h2 className="mt-4 font-heading text-3xl font-medium leading-tight sm:text-4xl md:text-5xl">
@@ -90,11 +91,11 @@ export default function ContactForm() {
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-300">
             Janelas, portas, vidros, estores ou toldos? Peça o seu orçamento — respondemos em menos de 24 horas úteis.
           </p>
-        </div>
+        </Reveal>
 
         {/* Cartões de contacto */}
         <ul className="mt-12 grid grid-cols-2 gap-3 sm:mt-16 sm:gap-5 lg:grid-cols-4">
-          {contactInfo.map(({ icon: Icon, label, value, href }) => {
+          {contactInfo.map(({ icon: Icon, label, value, href }, i) => {
             const body = (
               <>
                 <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-sky-300/60 transition-colors sm:h-16 sm:w-16 group-hover:border-sky-300 group-hover:bg-sky-300/10">
@@ -105,7 +106,8 @@ export default function ContactForm() {
               </>
             );
             return (
-              <li key={label} className="group border border-white/10 bg-black/10 text-center transition-colors hover:border-white/20">
+              <Reveal as="li" key={label} delay={i * 100}>
+                <div className="group h-full border border-white/10 bg-black/10 text-center transition-colors hover:border-white/20">
                 {href ? (
                   <a href={href} className="block h-full px-3 py-7 sm:px-6 sm:py-12">
                     {body}
@@ -113,7 +115,8 @@ export default function ContactForm() {
                 ) : (
                   <div className="h-full px-3 py-7 sm:px-6 sm:py-12">{body}</div>
                 )}
-              </li>
+                </div>
+              </Reveal>
             );
           })}
         </ul>
